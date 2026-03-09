@@ -1,0 +1,29 @@
+---
+interface Props {
+  title?: string;
+  subtitle?: string;
+}
+
+const {
+  title = "It all started empty…",
+  subtitle = "Now it's your turn to shine",
+} = Astro.props;
+---
+
+<section
+  class="relative flex min-h-[85vh] flex-col items-center justify-center px-4"
+  aria-label="Hero"
+>
+  <div class="relative z-10 max-w-6xl text-center">
+    <h1
+      class="animate-[fadeInUp_1.5s_ease-out_both] font-serif text-[clamp(2.5rem,8vw,5.5rem)] leading-tight font-bold tracking-[0.02em] text-white [text-shadow:0_0_20px_rgba(180,200,255,0.4),0_0_60px_rgba(120,160,255,0.15)]"
+    >
+      {title}
+    </h1>
+    <p
+      class="mt-6 animate-[fadeInUp_1.5s_ease-out_0.4s_both] font-sans text-[clamp(0.9rem,2.5vw,1.25rem)] font-light tracking-[0.15em] text-[rgba(180,200,230,0.7)]"
+    >
+      {subtitle}
+    </p>
+  </div>
+</section>

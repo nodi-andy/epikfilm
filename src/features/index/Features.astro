@@ -1,0 +1,85 @@
+---
+const items = [
+  {
+    title: "Lightning fast",
+    desc: "Pages load instantly, keeping visitors engaged.",
+  },
+  {
+    title: "Smart interactions",
+    desc: "Forms and buttons that respond beautifully.",
+  },
+  {
+    title: "Looks perfect everywhere",
+    desc: "From phones to desktops, always polished.",
+  },
+  { title: "Built to last", desc: "Reliable, tested, and ready for growth." },
+  {
+    title: "Easy to find",
+    desc: "Optimized so people can discover you online.",
+  },
+  { title: "Peace of mind", desc: "Secure, backed up, always online." },
+];
+---
+
+<section class="relative z-10 py-8" id="about">
+  <!-- About message - full width, no extra background -->
+  <div class="mx-auto max-w-3xl px-4 text-center">
+    <p
+      class="mb-4 font-sans text-sm tracking-wider text-[rgba(180,200,230,0.6)] lowercase"
+    >
+      astral.help
+    </p>
+
+    <h2
+      class="mb-8 font-serif text-4xl leading-tight font-bold text-[rgba(220,230,255,0.95)] [text-shadow:0_0_30px_rgba(180,200,255,0.3)] md:text-5xl"
+    >
+      Beautiful websites,<br />without the complexity
+    </h2>
+
+    <p
+      class="mb-8 font-sans text-lg leading-relaxed text-[rgba(200,215,240,0.85)]"
+    >
+      Getting your business online shouldn't require an additional team. <br />
+      We've built something different. <br />A way to create professional
+      websites as easily as having a conversation. <br />Fast, beautiful, and
+      uniquely yours.
+    </p>
+
+    <div
+      class="mx-auto mb-8 h-px w-24 bg-gradient-to-r from-transparent via-white/30 to-transparent"
+    >
+    </div>
+
+    <p
+      class="font-sans text-base leading-relaxed text-[rgba(180,200,230,0.75)]"
+    >
+      No coding. No confusing tools. No watching tutorial videos.<br />
+      <strong class="font-semibold text-white/95"
+        >Describe your ideal site, and we'll handle everything else.</strong
+      >
+    </p>
+  </div>
+
+  <!-- Features grid - minimal spacing from above -->
+  <div class="container mx-auto mt-16 px-4">
+    <h3
+      class="mb-8 text-center font-serif text-2xl font-bold text-[rgba(220,230,255,0.95)] [text-shadow:0_0_20px_rgba(180,200,255,0.2)]"
+    >
+      What you get
+    </h3>
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        items.map((item) => (
+          <li class="rounded-xl border border-white/15 bg-[rgba(20,30,60,0.4)] p-6 shadow-[0_4px_24px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-md transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-white/30 hover:shadow-[0_8px_32px_rgba(0,0,0,0.3),0_0_20px_rgba(180,200,255,0.1),inset_0_1px_0_rgba(255,255,255,0.08)]">
+            <h3 class="font-sans text-base font-semibold text-white/95">
+              {item.title}
+            </h3>
+            <p class="mt-2 font-sans text-sm leading-normal text-[rgba(180,200,230,0.75)]">
+              {item.desc}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

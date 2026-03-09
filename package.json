@@ -1,0 +1,33 @@
+{
+  "name": "example-site",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "wrangler types && wrangler pages dev dist --port 4445",
+    "check": "prettier . --write --log-level warn && env SITE_URL=http://localhost:4445 PROJECT_NAME=Example astro check && bunx knip",
+    "test": "bun test && bunx playwright test"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^12.6.12",
+    "@astrojs/preact": "^4.1.3",
+    "@astrojs/sitemap": "^3.7.0",
+    "astro": "^5.17.1",
+    "preact": "^10.28.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "@playwright/test": "^1.58.2",
+    "@tailwindcss/typography": "^0.5.19",
+    "@tailwindcss/vite": "^4.1.18",
+    "@types/bun": "^1.3.9",
+    "knip": "^5.83.1",
+    "prettier": "^3.8.1",
+    "prettier-plugin-astro": "^0.14.1",
+    "prettier-plugin-tailwindcss": "^0.7.2",
+    "tailwindcss": "^4.1.18",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.61.1"
+  }
+}

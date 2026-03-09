@@ -1,0 +1,3 @@
+# Only discover tests under src/ (ignore e2e/ with Playwright specs)
+[test]
+root = "src"

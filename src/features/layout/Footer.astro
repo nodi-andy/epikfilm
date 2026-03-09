@@ -1,0 +1,77 @@
+---
+import { projectName } from "@core/config";
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="border-t border-white/10 bg-stone-950/80 py-8 backdrop-blur-sm">
+  <div class="container mx-auto px-4">
+    <!-- Mobile layout (< 640px) -->
+    <div class="flex flex-col items-center gap-2 text-center sm:hidden">
+      <p class="text-sm text-stone-600">
+        &copy; {currentYear}
+        {projectName}. All rights reserved.
+      </p>
+      <div class="flex gap-6 text-sm">
+        <a
+          href="/terms"
+          class="text-stone-400 hover:text-stone-200 hover:opacity-90"
+        >
+          Terms
+        </a>
+        <a
+          href="/privacy"
+          class="text-stone-400 hover:text-stone-200 hover:opacity-90"
+        >
+          Privacy
+        </a>
+      </div>
+      <a
+        href="https://astral.help"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-sm text-stone-400 hover:text-stone-200 hover:opacity-90"
+      >
+        Powered by astral.help
+      </a>
+    </div>
+
+    <!-- Desktop layout (>= 640px) -->
+    <div
+      class="hidden sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-4"
+    >
+      <p class="text-sm text-stone-600">
+        &copy; {currentYear}
+        {projectName}. All rights reserved.
+      </p>
+      <ul class="flex gap-6 text-sm">
+        <li>
+          <a
+            href="/terms"
+            class="text-stone-400 hover:text-stone-200 hover:opacity-90"
+          >
+            Terms
+          </a>
+        </li>
+        <li>
+          <a
+            href="/privacy"
+            class="text-stone-400 hover:text-stone-200 hover:opacity-90"
+          >
+            Privacy
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://astral.help"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-stone-400 hover:text-stone-200 hover:opacity-90"
+          >
+            Powered by astral.help
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</footer>

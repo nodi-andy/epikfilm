@@ -1,0 +1,15 @@
+---
+import { Image } from "astro:assets";
+import { projectName } from "@core/config";
+import logoImg from "./logo.svg";
+---
+
+<a
+  href="/"
+  class="animate-fadeInLogo fixed top-6 left-7 z-50 flex items-center gap-3 text-xl font-bold no-underline transition-colors hover:opacity-80"
+  style="color: #fff8d1;"
+>
+  <Image src={logoImg} alt={projectName} class="h-10 w-10" /><span
+    style="color: #fff8d1;">{projectName}</span
+  >
+</a>

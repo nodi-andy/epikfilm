@@ -1,0 +1,64 @@
+---
+import Layout from "../features/layout/Layout.astro";
+import Header from "../features/layout/Header.astro";
+import Footer from "../features/layout/Footer.astro";
+import Background from "../features/index/Background.astro";
+import Hero from "../features/index/Hero.astro";
+import Features from "../features/index/Features.astro";
+import SparkleCanvas from "../features/index/SparkleCanvas";
+import ConstellationCanvas from "../features/index/ConstellationCanvas";
+---
+
+<Layout title="Welcome" showFooter={false} showHeader={false}>
+  <Background />
+  <SparkleCanvas client:load />
+  <ConstellationCanvas client:load />
+  <section
+    id="sectionHero"
+    class="section-hero pointer-events-auto relative z-10 flex min-h-screen flex-col items-center justify-center"
+  >
+    <Header />
+    <Hero
+      title="It all started empty…"
+      subtitle="Now it's your turn to shine"
+    />
+  </section>
+  <section
+    id="sectionFeatures"
+    class="section-features relative z-10 flex flex-col"
+  >
+    <div class="flex grow flex-col items-center justify-center px-8 py-12">
+      <Features />
+    </div>
+    <div class="w-full">
+      <Footer />
+    </div>
+  </section>
+  <script is:inline>
+    (function () {
+      const sectionHero = document.getElementById("sectionHero");
+      const heroOnly = [
+        document.getElementById("sparkle-canvas"),
+        document.getElementById("constellation-canvas"),
+        document.getElementById("sky-hint"),
+        document.getElementById("star-count"),
+        ...document.querySelectorAll(
+          ".logo-glow, .logo-rays, .logo-flare, .logo-link",
+        ),
+      ].filter(Boolean);
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const visible = entry.isIntersecting;
+            heroOnly.forEach((el) => {
+              if (el) el.style.display = visible ? "" : "none";
+            });
+          });
+        },
+        { threshold: 0, rootMargin: "0px" },
+      );
+      if (sectionHero) observer.observe(sectionHero);
+    })();
+  </script>
+</Layout>

@@ -1,0 +1,12 @@
+.env
+node_modules/
+package-lock.json
+dist/
+.astro/
+.astral/crawls
+.DS_Store
+
+playwright-report/
+test-results/
+
+.wrangler/
