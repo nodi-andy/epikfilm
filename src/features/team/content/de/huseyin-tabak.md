@@ -10,39 +10,39 @@ filmography: |
   2024
   «Tatort Köln – Siebte Etage»
   TV-Reihe | Regisseur | Bavaria für WDR
-  ---
+  ----
   2022
   «Oskars Kleid»
   Spielfilm | Regisseur | Pantaleon Films
-  ---
+  ----
   2022
   «Der Dorn»
   Serienepisode | Autor und Regisseur | Constantin
-  ---
+  ----
   2020
   «Tatork Kiel – Borowski und der Fluch der Weissen Möwe»
   TV-Reihe | Regisseur | Nordfilm für NDR
-  ---
+  ----
   2019
   «Gipsy Queen»
   Spielfilm | Autor und Regisseur | DOR-West
-  ---
+  ----
   2017
   «Die Legende vom hässlichen König»
   Dokumentarfilm | Autor, Regisseur und Ko-Produzent | mîtosfilm und Aichholzer Filmproduktion
-  ---
+  ----
   2013
   «Das Pferd auf dem Balkon»
   Spielfilm | Regisseur | Mini Film
-  ---
+  ----
   2012
   «Deine Schönheit ist nicht wert»
   Spielfilm | Autor, Regisseur, Ko-Produzent | DOR Film
-  ---
+  ----
   2010
   «Kick Off»
   Dokumentarfilm | Autor und Regisseur | Aichholzer Filmproduktion
-  ---
+  ----
   2008
   «Cheese…»
   Kurzfilm | Autor, Regisseur und Produzent | Filmakademie Wien

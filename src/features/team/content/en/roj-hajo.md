@@ -8,23 +8,23 @@ filmography: |
   2023
   «Im Toten Winkel»
   feature | production coordination | mîtosfilm, WDR, ARTE
-  ---
+  ----
   2022
   «Iraqi Soccer»
   documentary | line producer | Jupiter entertainment, mîtosfilm, Redbull TV
-  ---
+  ----
   2021
   «Bagdad Messi»
   feature | line producer | A-Team Productions, mîtosfilm, Wildbunch
-  ---
+  ----
   2021
   «The Bride»
   feature | line producer | FAUX- Edições e Audiovisuais, mîtosfilm, les films d'ici (France)
-  ---
+  ----
   2021
   «The Rain Bride»
   feature | post prod. supervisor | KRG, mîtosfilm, KRG Culture Ministry
-  ---
+  ----
   2019
   «Nacht über Kepler 452b»
   documentary short | production manager | Film University of Babelsberg

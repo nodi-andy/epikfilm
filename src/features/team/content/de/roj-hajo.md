@@ -8,23 +8,23 @@ filmography: |
   2023
   «Im Toten Winkel»
   Spielfilm | Produktionskoordinator | mîtosfilm, WDR, ARTE
-  ---
+  ----
   2022
   «Iraqi Soccer»
   Dokumentation | Line Producer | Jupiter entertainment, mîtosfilm, Redbull TV
-  ---
+  ----
   2021
   «Bagdad Messi»
   Spielfilm | Line Producer | A-Team Productions, mîtosfilm, Wildbunch
-  ---
+  ----
   2021
   «The Bride»
   Spielfilm | Line Producer | FAUX- Edições e Audiovisuais, mîtosfilm, les films d'ici (France)
-  ---
+  ----
   2021
   «The Rain Bride»
   Spielfilm | Post Prod. Supervisor | KRG, mîtosfilm, KRG Culture Ministry
-  ---
+  ----
   2019
   «Nacht über Kepler 452b»
   Kurzdokumentation | Produktionsleiter | Filmuniversität Babelsberg Konrad Wolf

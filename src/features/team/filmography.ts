@@ -1,6 +1,6 @@
 /**
- * Parse filmography string: blocks separated by "---", each block is 3 lines (year, title, details)
- * or 1–2 lines (section header).
+ * Parse filmography string: blocks separated by "----" (safe delimiter; "---" would end frontmatter),
+ * each block is 3 lines (year, title, details) or 1–2 lines (section header).
  */
 type FilmographyBlock =
   | { type: "entry"; year: string; title: string; details: string }
@@ -9,7 +9,7 @@ type FilmographyBlock =
 export function parseFilmography(raw: string | undefined): FilmographyBlock[] {
   if (!raw || !raw.trim()) return [];
   const blocks = raw
-    .split(/\n---\n/)
+    .split(/\n----\n/)
     .map((b) => b.trim())
     .filter(Boolean);
   const result: FilmographyBlock[] = [];

@@ -8,23 +8,23 @@ filmography: |
   2020
   «Viva Forever»
   feature | producer | Filmakademie Baden-Württemberg in coproduction with the ZDF Das kleine Fernsehspiel
-  ---
+  ----
   2019
   «Bike of a Boy»
   short | producer | Filmakademie Baden-Württemberg in coproduction with the SWR
-  ---
+  ----
   2019
   «Baptism by fire»
   short | producer | Filmakademie Baden-Württemberg in coproduction with the SWR & Arte
-  ---
+  ----
   2017
   «Blue Summer Symphony»
   episodic film | producer | Filmakademie Baden-Württemberg
-  ---
+  ----
   2017
   «Ida Peppermint»
   short | producer | Filmakademie Baden-Württemberg
-  ---
+  ----
   2016
   «Sabine's Nursery»
   documentary | producer | Filmakademie Baden-Württemberg

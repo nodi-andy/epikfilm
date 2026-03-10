@@ -10,75 +10,75 @@ filmography: |
   2023
   «In the Blind Spot»
   feature | producer | mîtosfilm, WDR, ARTE
-  ---
+  ----
   2021
   «The Exam»
   feature | producer | mîtosfilm in co-production with Danar Omer Faris (Masti Films, KRG- Iraque), Serge Lalou (Les Films d'Ici Méditerranée, France)
-  ---
+  ----
   2021
   «The Rain Bride»
   feature | producer| mîtosfilm
-  ---
+  ----
   2017
   «The Legend of the Ugly King»
   documentary | author, director and co producer | mîtosfilm in coproduction with Aichholzer film production and Hüseyin Tabak
-  ---
+  ----
   2016
   «The Milan-Protocoll»
   feature | producer | mîtosfilm in co-production with WDR, HR/arte, MMC Movies
-  ---
+  ----
   2016
   «Something Useful»
   feature | co-producer | sine film, mars production, mîtosfilm, Les Films de l'Après Midi, Topkapi Films
-  ---
+  ----
   2016
   «House without a Roof»
   feature | producer | mîtosfilm in co-production with the SWR, arte and Essence Film Ltd
-  ---
+  ----
   2016
   «Reseba – The Dark Wind»
   feature | writer and producer | mîtosfilm
-  ---
+  ----
   2015
   «Gulîstan, Land of the Roses»
   documentary | producer| Périphéria Productions Inc. in coproduction with mîtosfilm
-  ---
+  ----
   2014
   «Memories on Stone»
   feature | writer and producer | mîtosfilm
-  ---
+  ----
   2014
   «Song of my Mother»
   feature | producer| mîtosfilm
-  ---
+  ----
   2014
   «Letter to the King»
   feature | writer | mîtosfilm
-  ---
+  ----
   2013
   «Before Snowfall»
   feature | producer| mîtosfilm
-  ---
+  ----
   2009
   «No one Knows about Persian Cats»
   docu-fiction | producer | mîtosfilm
-  ---
+  ----
   2009
   «Après la Chute»
   feature | producer| mîtosfilm
-  ---
+  ----
   2008
   «The Land of Legend»
   feature | producer| mîtosfilm
-  ---
+  ----
   2007
   «Close up Kurdistan»
   feature | producer| mîtosfilm
-  ---
+  ----
   2007
   «Dol»
   feature | producer| mîtosfilm
-  ---
+  ----
   2004
   «War Is Over»
   feature | producer| mîtosfilm

@@ -8,23 +8,23 @@ filmography: |
   2020
   «Viva Forever»
   Spielfilm | Produzentin | Filmakademie Baden-Württemberg in Koproduktion mit ZDF Das kleine Fernsehspiel
-  ---
+  ----
   2019
   «Das rote Rad»
   Kurzspielfilm | Produzentin | Filmakademie Baden-Württemberg in Koproduktion mit SWR
-  ---
+  ----
   2019
   «Feuertaufe»
   Kurzspielfilm | Produzentin | Filmakademie Baden-Württemberg in Koproduktion mit SWR & Arte
-  ---
+  ----
   2017
   «Freibansinfonie»
   Episodenfilm | Produzentin | Filmakademie Baden-Württemberg
-  ---
+  ----
   2017
   «Ida Pfefferminz»
   Kurzspielfilm | Produzentin | Filmakademie Baden-Württemberg
-  ---
+  ----
   2016
   «Sabine's Nursery»
   Dokumentarfilm | Produzentin | Filmakademie Baden-Württemberg

@@ -10,75 +10,75 @@ filmography: |
   2023
   «Im toten Winkel»
   Spielfilm | Produzent | mîtosfilm, WDR, ARTE
-  ---
+  ----
   2021
   «The Exam»
   Spielfilm | Produzent | mîtosfilm in Koproduktion mit Danar Omer Faris (Masti Films, KRG- Irak), Serge Lalou (Les Films d'Ici Méditerranée, Frankreich)
-  ---
+  ----
   2021
   «The Rain Bride»
   Spielfilm | Produzent | mîtosfilm
-  ---
+  ----
   2017
   «Die Legende vom hässlichen König»
   Dokumentarfilm | Produzent | mîtosfilm in Koproduktion mit Aichholzer Filmproduktion und Hüseyin Tabak
-  ---
+  ----
   2016
   «Das Milan-Protokoll»
   Spielfilm | Produzent | mîtosfilm in Koproduktion mit WDR, HR/arte, MMC Movies
-  ---
+  ----
   2016
   «Something Useful»
   Spielfilm | Ko-Produzent | sine film, mars production, mîtosfilm, Les Films de l'Après Midi, Topkapi Films
-  ---
+  ----
   2016
   «Haus ohne Dach»
   Spielfilm | Produzent | mîtosfilm in Koproduktion mit SWR, arte und Essence Film GmbH
-  ---
+  ----
   2016
   «Reseba – The Dark Wind»
   Spielfilm | Autor und Produzent | mîtosfilm
-  ---
+  ----
   2015
   «Gulîstan, Land der Rosen»
   Dokumentarfilm | Produzent | Périphéria Productions Inc. in Koproduktion mit mîtosfilm
-  ---
+  ----
   2014
   «Memories on Stone»
   Spielfilm | Autor und Produzent | mîtosfilm
-  ---
+  ----
   2014
   «Song of my Mother»
   Spielfilm | Produzent | mîtosfilm
-  ---
+  ----
   2014
   «Letter to the King»
   Spielfilm | Autor | mîtosfilm
-  ---
+  ----
   2013
   «Before Snowfall»
   Spielfilm | Produzent | mîtosfilm
-  ---
+  ----
   2009
   «No one Knows about Persian Cats»
   Doku-Fiktion | Produzent | mîtosfilm
-  ---
+  ----
   2009
   «Après la Chute»
   Spielfilm | Produzent | mîtosfilm
-  ---
+  ----
   2008
   «The Land of Legend»
   Spielfilm | Produzent | mîtosfilm
-  ---
+  ----
   2007
   «Close up Kurdistan»
   Spielfilm | Produzent | mîtosfilm
-  ---
+  ----
   2007
   «Dol»
   Spielfilm | Produzent | mîtosfilm
-  ---
+  ----
   2004
   «War Is Over»
   Spielfilm | Produzent | mîtosfilm

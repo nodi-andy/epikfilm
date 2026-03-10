@@ -10,39 +10,39 @@ filmography: |
   2024
   «Tatort Cologne – Seventh Floor»
   TV series | director | Bavaria for WDR
-  ---
+  ----
   2022
   «Oskar's Dress»
   feature | director | Pantaleon Films
-  ---
+  ----
   2022
   «The Thorn»
   TV series episode | writer and director | Constantin
-  ---
+  ----
   2020
   «Tatork Kiel – Borowski and the Curse of the White Seagull»
   TV series | director | Nordfilm for NDR
-  ---
+  ----
   2019
   «Gipsy Queen»
   feature | writer and director | DOR-West
-  ---
+  ----
   2017
   «The Legend of the Ugly King»
   documentary | author, director and co-producer | mîtosfilm and Aichholzer film production
-  ---
+  ----
   2013
   «The Horse on my Balcony»
   feature | director | Mini Film
-  ---
+  ----
   2012
   «Beauty is Worthless»
   feature | writer, director and co-producer | DOR Film
-  ---
+  ----
   2010
   «Kick Off»
   documentary | writer and director| Aichholzer film production
-  ---
+  ----
   2008
   «Cheese…»
   short | author, director and producer | Filmakademie Wien
