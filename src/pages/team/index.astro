@@ -1,0 +1,47 @@
+---
+import Layout from "../../features/layout/Layout.astro";
+import { teamMembers } from "../../features/team/members";
+---
+
+<Layout title="Team – Epik Filmproduktion">
+  <article class="container mx-auto max-w-4xl px-4 py-16">
+    <h1 class="mb-12 text-3xl font-bold text-black">Team</h1>
+    <ul class="space-y-12">
+      {
+        teamMembers.map((member) => (
+          <li class="flex flex-col gap-4 border-b border-black/10 pb-12 last:border-0 md:flex-row md:gap-8">
+            <div class="h-48 w-48 shrink-0 overflow-hidden rounded bg-black/5 md:h-56">
+              <img
+                src="/logo.png"
+                alt=""
+                class="h-full w-full object-contain p-4"
+                width="192"
+                height="192"
+              />
+            </div>
+            <div class="min-w-0 flex-1">
+              <h2 class="mb-1 text-xl font-bold text-black">
+                <a
+                  href={`/team/${member.slug}`}
+                  class="text-black no-underline hover:text-[#F5B619]"
+                >
+                  {member.name}
+                </a>
+              </h2>
+              {member.role && (
+                <p class="mb-2 text-sm text-black/70">{member.role}</p>
+              )}
+              {member.bio && <p class="text-black/90">{member.bio}</p>}
+              <a
+                href={`/team/${member.slug}`}
+                class="mt-2 inline-block font-bold text-[#F5B619] no-underline hover:underline"
+              >
+                Mehr lesen…
+              </a>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </article>
+</Layout>

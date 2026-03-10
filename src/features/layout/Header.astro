@@ -1,15 +1,39 @@
 ---
-import { Image } from "astro:assets";
-import { projectName } from "@core/config";
-import logoImg from "./logo.svg";
+import { mainNav } from "@core/nav";
 ---
 
-<a
-  href="/"
-  class="animate-fadeInLogo fixed top-6 left-7 z-50 flex items-center gap-3 text-xl font-bold no-underline transition-colors hover:opacity-80"
-  style="color: #fff8d1;"
->
-  <Image src={logoImg} alt={projectName} class="h-10 w-10" /><span
-    style="color: #fff8d1;">{projectName}</span
+<header class="border-b border-black/10 bg-white">
+  <div
+    class="container mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 md:py-6"
   >
-</a>
+    <a
+      href="/"
+      class="flex items-center gap-2 no-underline"
+      aria-label="Epik Filmproduktion – Startseite"
+    >
+      <img
+        src="/logo.png"
+        alt="Epik Filmproduktion"
+        class="h-10 w-auto md:h-12"
+        width="165"
+        height="118"
+        fetchpriority="high"
+      />
+    </a>
+    <nav
+      class="flex flex-wrap items-center gap-1 md:gap-2"
+      aria-label="Hauptmenü"
+    >
+      {
+        mainNav.map((item) => (
+          <a
+            href={item.href}
+            class="rounded px-3 py-2 text-sm font-bold text-black no-underline transition-colors hover:bg-black/5 md:px-4 md:text-base"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>

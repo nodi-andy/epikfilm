@@ -1,0 +1,42 @@
+---
+import Layout from "../../features/layout/Layout.astro";
+import { films } from "../../features/filme/films";
+---
+
+<Layout title="Projekte – Epik Filmproduktion">
+  <article class="container mx-auto max-w-4xl px-4 py-16">
+    <h1 class="mb-12 text-3xl font-bold text-black">Projekte</h1>
+    <ul class="space-y-14 md:space-y-20">
+      {
+        films.map((film) => (
+          <li class="flex flex-col gap-4 border-b border-black/10 pb-14 last:border-0 md:flex-row md:gap-8 md:pb-20">
+            <div class="h-48 shrink-0 overflow-hidden rounded bg-black/5 md:h-56 md:w-72">
+              <img
+                src="/logo.png"
+                alt=""
+                class="h-full w-full object-contain p-4"
+                width="288"
+                height="224"
+              />
+            </div>
+            <div class="min-w-0 flex-1">
+              <h2 class="mb-1 text-xl font-bold text-black md:text-2xl">
+                {film.title}
+              </h2>
+              {film.status && (
+                <p class="mb-3 text-sm text-black/70">{film.status}</p>
+              )}
+              <p class="mb-4 text-black/90">{film.description}</p>
+              <a
+                href={`/filme/${film.slug}`}
+                class="inline-block font-bold text-[#F5B619] no-underline hover:underline"
+              >
+                Mehr lesen…
+              </a>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </article>
+</Layout>

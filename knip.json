@@ -5,6 +5,7 @@
   "ignoreFiles": [
     "dist/**",
     ".astro/**",
+    ".astral/**",
     ".wrangler/**",
     "playwright-report/**",
     "test-results/**"
