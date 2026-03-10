@@ -35,11 +35,9 @@ import { pathForLocale } from "@core/nav";
                   class="text-black no-underline hover:text-[#F5B619]"
                 >
                   {film.title}
+                  {film.status ? ` (${film.status})` : ""}
                 </a>
               </h2>
-              {film.status && (
-                <p class="mb-3 text-sm text-black/70">{film.status}</p>
-              )}
               <p class="mb-4 text-black/90">{film.description}</p>
               <a
                 href={pathForLocale(`/filme/${film.slug}`, "de")}

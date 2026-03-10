@@ -12,7 +12,7 @@ import imgSchwarzeRose from "./images/schwarze-rose.png";
 import imgVandals from "./images/vandals.jpeg";
 import imgGanzUnten from "./images/ganz-unten.png";
 import imgLuziferJunior from "./images/luzifer-junior.jpeg";
-import imgDerLetzteDeutsche from "./images/der-letzte-deutsche.png";
+import imgRoterWein from "./images/roter-wein.png";
 
 export interface Film {
   slug: string;
@@ -37,7 +37,7 @@ export const films: Film[] = [
     descriptionEn:
       "The EU is broken up and right-wing populist forces are building a new government in Germany. War is on the horizon. Jonas (33), who has only ever known peace, prosperity and security, is about to be drafted. In order not to abandon his convictions and his belief in peace, Jonas deserts and hides at his father's place. Stuber, whom he hasn't seen or spoken to since childhood. As Jonas is getting to know his father, a connection between the generations, going as far back as the war of the past, reveals itself. Jonas begins to understand that his identity, his self-perception and the two wars are inextricably intertwined. When he pledges to help a fleeing stranger and the military police are on the cusp of finding him out, the dispute between Jonas and his father, who isn't willing to compromise his own safety any further, comes to a head. The situation escalates and results in catastrophe, leading Jonas, feeling overwhelmed, disappointed and scared, to burden himself with guilt before the war has even begun. Now Jonas needs to find a way to deal with his shattered identity in a changing world.",
     status: "Film, in Postproduktion",
-    statusEn: "Film, in post-production",
+    statusEn: "film, in post production",
     image: imgMorgenWarKrieg,
     imageWidth: 1024,
     imageHeight: 614,
@@ -46,6 +46,8 @@ export const films: Film[] = [
     slug: "the-postman",
     title: "The Postman",
     titleEn: "The Postman",
+    status: "Film, in Pre-Production",
+    statusEn: "Film, in Pre-Production",
     description:
       "Februar 1992. Die afghanische Hauptstadt Kabul steht kurz davor, sich für immer zu verändern. Im Hinterland kämpfen islamistische Warlords und Mudschaheddin um die Macht und rücken immer weiter Richtung Kabul vor. Inmitten dieser von großer Unsicherheit geprägten Atmosphäre begibt sich der Postbote Amir tagein, tagaus mit seinem Fahrrad auf seine gewohnte Route, um den Menschen in Kabul ihre Post zu bringen.",
     descriptionEn:
@@ -58,6 +60,8 @@ export const films: Film[] = [
     slug: "hydra",
     title: "Hydra",
     titleEn: "Hydra",
+    status: "Film, in Vorbereitung",
+    statusEn: "film, in preparation",
     description:
       "Alex (17) steht haltlos zwischen zwei Kulturen. Bez (17) verändert sein Leben. Ihre gemeinsame Freundschaft lebt von Gewalt und Ausbruch. Doch unter der brutalen Oberfläche versteckt sich eine tiefere Abhängigkeit als den beiden bewusst ist.",
     descriptionEn:
@@ -70,6 +74,8 @@ export const films: Film[] = [
     slug: "zeit-der-drachen",
     title: "Zeit der Drachen",
     titleEn: "Time of the Dragons",
+    status: "Film, in Vorbereitung",
+    statusEn: "film, in preparation",
     description:
       "Das Leben der Kinderbuchautorin Melda wird durch einen erschütternden Vorfall auf den Kopf gestellt. Doch anstatt den Boden unter den Füßen zu verlieren, kämpft sie für ihre Freiheit und Selbstbestimmung, wodurch die Ehe zu ihrem Mann Adnan erste, tiefe Brüche erfährt.",
     descriptionEn:
@@ -82,6 +88,8 @@ export const films: Film[] = [
     slug: "schwarze-rose",
     title: "Schwarze Rose",
     titleEn: "Black Rose",
+    status: "Serie, in Entwicklung",
+    statusEn: "series, in development",
     description:
       "Karagül versucht verzweifelt sich aus den patriarchalen und gesellschaftlichen Strukturen als verwitwete Prostituierte in der Türkei zu befreien und kommt als eine der ersten Gastarbeiterinnen Anfang der 1960er Jahre nach Deutschland. Hier versucht sie sich ein neues Leben für ihre Tochter und Mutter aufzubauen und kämpft dabei nicht nur gegen ihre Vergangenheit, sondern auch um ihre Würde als Frau.",
     descriptionEn:
@@ -94,6 +102,8 @@ export const films: Film[] = [
     slug: "vandals",
     title: "Vandals",
     titleEn: "Vandals",
+    status: "Serie, in Entwicklung",
+    statusEn: "series, in development",
     description:
       "1999. Die „Vandals“, fünf unzertrennliche Freunde, wollen zur letzten großen Party des Jahrtausends im einzigen Club ihrer Kleinstadt. Sie wissen nicht, dass es ihre letzte Nacht sein wird…",
     descriptionEn:
@@ -106,6 +116,8 @@ export const films: Film[] = [
     slug: "ganz-unten",
     title: "Ganz unten",
     titleEn: "Lowest of the Low",
+    status: "Film, in Entwicklung",
+    statusEn: "film, in development",
     description:
       "Der investigative Journalist Günter Wallraff schleicht sich in den 80ern über fast drei Jahre als türkischer Arbeiter „Ali“ in die verschiedensten Bereiche der deutschen Gesellschaft ein, um soziale Missstände aufzudecken. Dabei setzt er nicht nur seine Gesundheit aufs Spiel, sondern verliert sich auch immer mehr in der Rolle des Ali, sodass er am Ende nicht mehr weiß, wer er wirklich ist.",
     descriptionEn:
@@ -118,6 +130,8 @@ export const films: Film[] = [
     slug: "luzifer-junior",
     title: "Luzifer Junior",
     titleEn: "Luzifer Junior",
+    status: "Film, in Entwicklung",
+    statusEn: "film, in development",
     description:
       "Der Teufel hat ein Problem. Sein Sohn Luzifer junior, von allen Luzie genannt, ist viel zu lieb, um später einmal die Leitung der Hölle zu übernehmen. Eine Lösung muss her und die ist schnell gefunden: Luzie wird auf ein Menschen-Internat auf der Erde geschickt. Denn wo könnte man das Bösesein besser lernen als „oben“ bei den Menschen?",
     descriptionEn:
@@ -127,15 +141,17 @@ export const films: Film[] = [
     imageHeight: 615,
   },
   {
-    slug: "der-letzte-deutsche",
-    title: "Der letzte Deutsche",
-    titleEn: "The Last German",
-    description: "Spielfilmprojekt von Epik Filmproduktion.",
+    slug: "roter-wein",
+    title: "Roter Wein",
+    titleEn: "Red Wine",
+    description: "Spielfilm in Entwicklung.",
     descriptionEn:
-      "If it was up to Alfred Schmidt (89), he would avoid any contact with his fellow human beings. But that's not that easy in his house, where today his neighbours are mostly Arabs, Kurds, Turks and Eastern Europeans. The former successful author was never able to leave the war behind, lives a dull, socially isolated life and earns some money as a janitor and proofreader. He doesn't even want to permit the affection of the house cat, which follows him around through the whole house.",
-    image: imgDerLetzteDeutsche,
+      "Malik (42), his father is Turkish and his mother Kurdish, is a successful war photographer and does not fear death. He has photographed many people who died shortly afterwards. With his photographs he wants to achieve something, change the world. But then, after a traumatic experience where he is severely wounded, Malik begins to question everything he thought he knew about life. He turns to alcohol and drugs and drifts away from the people he loves.",
+    status: "Film, in Entwicklung",
+    statusEn: "film, in development",
+    image: imgRoterWein,
     imageWidth: 640,
-    imageHeight: 374,
+    imageHeight: 375,
   },
 ];
 
