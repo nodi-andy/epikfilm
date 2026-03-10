@@ -1,54 +1,115 @@
 ---
 import { Image } from "astro:assets";
+import { getCollection, getEntry } from "astro:content";
 import Layout from "../../features/layout/Layout.astro";
-import { getMemberBySlug, type TeamMember } from "../../features/team/members";
+import { parseFilmography } from "../../features/team/filmography";
+import { getTeamImage } from "../../features/team/members";
 import { t } from "@core/i18n";
 import { pathForLocale } from "@core/nav";
 
 export const prerender = true;
 
 export async function getStaticPaths() {
-  const { teamMembers } = await import("../../features/team/members");
-  return teamMembers.map((member) => ({ params: { slug: member.slug } }));
+  const entries = await getCollection("team");
+  return entries.map((e) => ({ params: { slug: e.id } }));
 }
 
 const { slug } = Astro.params;
-const member: TeamMember | undefined = getMemberBySlug(slug as string);
+if (!slug) return Astro.redirect("/team");
 
-if (!member) {
-  return Astro.redirect("/team");
-}
+const entry = await getEntry("team", slug);
+if (!entry) return Astro.redirect("/team");
+
+const image = getTeamImage(entry.id);
+const data = entry.data;
+const roleLine = data.role ?? "";
+const bio = data.bio ?? "";
+const filmographyBlocks = parseFilmography(data.filmographyDe);
 ---
 
 <Layout
-  title={`${member.name} – Epik Filmproduktion`}
+  title={`${data.name} – Epik Filmproduktion`}
   locale="de"
-  pathWithoutLocale={`/team/${member.slug}`}
+  pathWithoutLocale={`/team/${entry.id}`}
 >
-  <article class="container mx-auto max-w-3xl px-4 py-16">
-    <header class="mb-8 flex flex-col gap-4 md:flex-row md:gap-8">
-      <div class="h-64 w-64 shrink-0 overflow-hidden rounded-full bg-black/5">
-        <Image
-          src={member.image}
-          alt={member.name}
-          width={member.imageWidth}
-          height={member.imageHeight}
-          class="h-full w-full object-cover"
-        />
-      </div>
-      <div>
-        <h1 class="text-3xl font-bold text-black">{member.name}</h1>
-        {member.role && <p class="mt-2 text-black/70">{member.role}</p>}
+  <article class="container mx-auto max-w-5xl px-4 py-16">
+    <header
+      class="mb-10 flex flex-col gap-6 md:flex-row md:items-center md:gap-10"
+    >
+      {
+        image && (
+          <div class="h-64 w-64 shrink-0 overflow-hidden rounded-full bg-black/5 md:h-72 md:w-72">
+            <Image
+              src={image}
+              alt={data.name}
+              width={data.imageWidth}
+              height={data.imageHeight}
+              class="h-full w-full object-cover"
+            />
+          </div>
+        )
+      }
+      <div class="min-w-0 flex-1">
+        <h1 class="text-3xl font-bold text-black md:text-4xl">{data.name}</h1>
+        <p class="mt-2 whitespace-pre-line text-black/80">
+          {
+            roleLine.split("\n").map((line, i) => (
+              <>
+                {i > 0 && <br />}
+                {line}
+              </>
+            ))
+          }
+        </p>
+        {data.email && <p class="mt-1 text-black/80">{data.email}</p>}
       </div>
     </header>
-    {
-      member.bio && (
-        <div class="prose prose-lg max-w-none text-black">
-          <p>{member.bio}</p>
-        </div>
-      )
-    }
-    <p class="mt-8">
+
+    <div class="grid gap-8 md:grid-cols-3">
+      {
+        filmographyBlocks.length > 0 && (
+          <div class="md:col-span-1">
+            <h2 class="mb-4 text-sm font-bold tracking-wide text-[#F5B619] uppercase">
+              {t("ui.filmographyTitle", "de")}
+            </h2>
+            <div class="space-y-4">
+              {filmographyBlocks.map((block) =>
+                block.type === "header" ? (
+                  <p class="font-semibold text-black/90">{block.text}</p>
+                ) : (
+                  <div class="text-sm text-black/85">
+                    <span class="text-black/70">{block.year}</span>
+                    <br />
+                    <strong class="text-black">{block.title}</strong>
+                    {block.details && (
+                      <>
+                        <br />
+                        <span class="text-black/80">{block.details}</span>
+                      </>
+                    )}
+                  </div>
+                ),
+              )}
+            </div>
+          </div>
+        )
+      }
+      <div
+        class={filmographyBlocks.length > 0 ? "md:col-span-2" : "md:col-span-3"}
+      >
+        {
+          bio && (
+            <div class="prose prose-lg max-w-none text-black">
+              {bio.split(/\n\n+/).map((p) => (
+                <p>{p}</p>
+              ))}
+            </div>
+          )
+        }
+      </div>
+    </div>
+
+    <p class="mt-10">
       <a
         href={pathForLocale("/team", "de")}
         class="font-bold text-[#F5B619] no-underline hover:underline"

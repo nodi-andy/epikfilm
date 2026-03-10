@@ -1,9 +1,15 @@
 ---
 import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
 import Layout from "../../features/layout/Layout.astro";
-import { teamMembers } from "../../features/team/members";
+import { getTeamImage, TEAM_SLUG_ORDER } from "../../features/team/members";
 import { t } from "@core/i18n";
 import { pathForLocale } from "@core/nav";
+
+const all = await getCollection("team");
+const ordered = TEAM_SLUG_ORDER.map((slug) =>
+  all.find((e) => e.id === slug),
+).filter(Boolean);
 ---
 
 <Layout
@@ -17,39 +23,69 @@ import { pathForLocale } from "@core/nav";
     </h1>
     <ul class="space-y-12">
       {
-        teamMembers.map((member) => (
-          <li class="flex flex-col gap-4 border-b border-black/10 pb-12 last:border-0 md:flex-row md:gap-8">
-            <div class="h-48 w-48 shrink-0 overflow-hidden rounded-full bg-black/5 md:h-56 md:w-56">
-              <Image
-                src={member.image}
-                alt={member.name}
-                width={member.imageWidth}
-                height={member.imageHeight}
-                class="h-full w-full object-cover"
-              />
-            </div>
-            <div class="min-w-0 flex-1">
-              <h2 class="mb-1 text-xl font-bold text-black">
+        ordered.map((entry) => {
+          if (!entry) return null;
+          const image = getTeamImage(entry.id);
+          const roleLine = entry.data.role ?? "";
+          const email = entry.data.email;
+          return (
+            <li class="flex flex-col gap-4 border-b border-black/10 pb-12 last:border-0 md:flex-row md:items-center md:gap-8">
+              <div class="min-w-0 flex-[0_0_36%] md:max-w-[280px]">
+                {image && (
+                  <a
+                    href={pathForLocale(`/team/${entry.id}`, "de")}
+                    class="block"
+                  >
+                    <div class="aspect-square overflow-hidden rounded-full bg-black/5">
+                      <Image
+                        src={image}
+                        alt={entry.data.name}
+                        width={entry.data.imageWidth}
+                        height={entry.data.imageHeight}
+                        class="h-full w-full object-cover"
+                      />
+                    </div>
+                  </a>
+                )}
+              </div>
+              <div class="min-w-0 flex-1">
+                <h2 class="mb-1 text-xl font-bold text-black md:text-2xl">
+                  <a
+                    href={pathForLocale(`/team/${entry.id}`, "de")}
+                    class="text-black no-underline hover:text-[#F5B619]"
+                  >
+                    {entry.data.name}
+                  </a>
+                </h2>
+                <p class="dense-p text-sm text-black/80">
+                  <a
+                    href={pathForLocale(`/team/${entry.id}`, "de")}
+                    class="text-black/80 no-underline hover:text-[#F5B619]"
+                  >
+                    {roleLine.split("\n").map((line, i) => (
+                      <>
+                        {i > 0 && <br />}
+                        {line}
+                      </>
+                    ))}
+                    {email && (
+                      <>
+                        <br />
+                        {email}
+                      </>
+                    )}
+                  </a>
+                </p>
                 <a
-                  href={pathForLocale(`/team/${member.slug}`, "de")}
-                  class="text-black no-underline hover:text-[#F5B619]"
+                  href={pathForLocale(`/team/${entry.id}`, "de")}
+                  class="mt-2 inline-block font-bold text-[#F5B619] no-underline hover:underline"
                 >
-                  {member.name}
+                  {t("ui.readMore", "de")}
                 </a>
-              </h2>
-              {member.role && (
-                <p class="mb-2 text-sm text-black/70">{member.role}</p>
-              )}
-              {member.bio && <p class="text-black/90">{member.bio}</p>}
-              <a
-                href={pathForLocale(`/team/${member.slug}`, "de")}
-                class="mt-2 inline-block font-bold text-[#F5B619] no-underline hover:underline"
-              >
-                {t("ui.readMore", "de")}
-              </a>
-            </div>
-          </li>
-        ))
+              </div>
+            </li>
+          );
+        })
       }
     </ul>
   </article>
