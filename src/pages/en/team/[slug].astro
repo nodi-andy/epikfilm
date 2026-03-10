@@ -65,19 +65,25 @@ const filmographyBlocks = parseFilmography(data.filmography);
       </div>
     </header>
 
-    <div class="grid gap-8 md:grid-cols-3">
+    <div
+      class={filmographyBlocks.length > 0
+        ? "grid gap-8 md:grid-cols-3"
+        : "block"}
+    >
       {
         filmographyBlocks.length > 0 && (
-          <div class="md:col-span-1">
-            <h2 class="mb-4 text-sm font-bold tracking-wide text-[#F5B619] uppercase">
+          <div class="mt-12 md:col-span-1 md:mt-16">
+            <h2 class="mb-4 font-bold text-[#F5B619]">
               {t("ui.filmographyTitle", "en")}
             </h2>
             <div class="space-y-4">
               {filmographyBlocks.map((block) =>
                 block.type === "header" ? (
-                  <p class="font-semibold text-black/90">{block.text}</p>
+                  <p class="text-base font-semibold text-black/90">
+                    {block.text}
+                  </p>
                 ) : (
-                  <div class="text-sm text-black/85">
+                  <div class="text-base text-black/85">
                     <span class="text-black/70">{block.year}</span>
                     <br />
                     <strong class="text-black">{block.title}</strong>
@@ -95,7 +101,9 @@ const filmographyBlocks = parseFilmography(data.filmography);
         )
       }
       <div
-        class={filmographyBlocks.length > 0 ? "md:col-span-2" : "md:col-span-3"}
+        class={filmographyBlocks.length > 0
+          ? "md:col-span-2"
+          : "mt-12 md:mt-16"}
       >
         {
           bio && (
