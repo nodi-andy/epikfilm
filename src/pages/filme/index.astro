@@ -38,7 +38,7 @@ import { pathForLocale } from "@core/nav";
                   {film.status ? ` (${film.status})` : ""}
                 </a>
               </h2>
-              <p class="mb-4 text-black/90">{film.description}</p>
+              <p class="mb-4 text-black/90">{film.shortDescription}</p>
               <a
                 href={pathForLocale(`/filme/${film.slug}`, "de")}
                 class="inline-block font-bold text-[#F5B619] no-underline hover:underline"
