@@ -21,7 +21,7 @@ if (!film) {
 ---
 
 <Layout
-  title={`${film.title} – Epik Filmproduktion`}
+  title={`${film.titleEn ?? film.title} – Epik Filmproduktion`}
   locale="en"
   pathWithoutLocale={`/filme/${film.slug}`}
 >
@@ -30,13 +30,15 @@ if (!film) {
       <div class="mb-4 overflow-hidden rounded bg-black/5">
         <Image
           src={film.image}
-          alt={film.title}
+          alt={film.titleEn ?? film.title}
           width={film.imageWidth}
           height={film.imageHeight}
           class="w-full object-cover"
         />
       </div>
-      <h1 class="text-3xl font-bold text-black">{film.title}</h1>
+      <h1 class="text-3xl font-bold text-black">
+        {film.titleEn ?? film.title}
+      </h1>
       {
         (film.statusEn ?? film.status) && (
           <p class="mt-2 text-black/70">{film.statusEn ?? film.status}</p>

@@ -22,7 +22,7 @@ import { pathForLocale } from "@core/nav";
             <div class="h-48 shrink-0 overflow-hidden rounded bg-black/5 md:h-56 md:w-72">
               <Image
                 src={film.image}
-                alt={film.title}
+                alt={film.titleEn ?? film.title}
                 width={film.imageWidth}
                 height={film.imageHeight}
                 class="h-full w-full object-cover"
@@ -34,7 +34,7 @@ import { pathForLocale } from "@core/nav";
                   href={pathForLocale(`/filme/${film.slug}`, "en")}
                   class="text-black no-underline hover:text-[#F5B619]"
                 >
-                  {film.title}
+                  {film.titleEn ?? film.title}
                 </a>
               </h2>
               {film.statusEn && (
