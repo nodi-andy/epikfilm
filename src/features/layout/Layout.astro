@@ -45,7 +45,7 @@ const langAttr = locale === "en" ? "en" : "de";
     />
     <title>{title}</title>
   </head>
-  <body class="min-h-screen bg-white text-black antialiased">
+  <body class="flex min-h-screen flex-col bg-white text-black antialiased">
     {
       showHeader && (
         <Header locale={locale} pathWithoutLocale={pathWithoutLocale} />

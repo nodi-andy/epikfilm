@@ -1,23 +1,28 @@
 ---
 import { Image } from "astro:assets";
+import { getCollection, getEntry } from "astro:content";
 import Layout from "../../features/layout/Layout.astro";
-import { getFilms, getFilmBySlug, type Film } from "../../content";
+import { getFilmImage } from "../../features/filme/images";
 import { t } from "@core/i18n";
 import { pathForLocale } from "@core/nav";
 
 export const prerender = true;
 
 export async function getStaticPaths() {
-  const films = getFilms();
-  return films.map((film) => ({ params: { slug: film.slug } }));
+  const filmEntries = await getCollection("films");
+  return filmEntries.map((entry) => ({ params: { slug: entry.id } }));
 }
 
 const { slug } = Astro.params;
-const film: Film | undefined = getFilmBySlug(slug as string);
-
-if (!film) {
+const entry = await getEntry("films", slug as string);
+if (!entry) {
   return Astro.redirect("/filme");
 }
+const image = getFilmImage(entry.id);
+if (!image) {
+  return Astro.redirect("/filme");
+}
+const film = { slug: entry.id, ...entry.data, image };
 ---
 
 <Layout

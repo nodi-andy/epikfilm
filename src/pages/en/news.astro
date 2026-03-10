@@ -1,6 +1,12 @@
 ---
+import { getCollection } from "astro:content";
 import Layout from "../../features/layout/Layout.astro";
 import { t } from "@core/i18n";
+
+const newsEntries = await getCollection("news");
+const news = newsEntries.sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
+);
 ---
 
 <Layout
@@ -12,9 +18,27 @@ import { t } from "@core/i18n";
     <h1 class="mb-8 text-3xl font-bold text-black">
       {t("ui.newsTitle", "en")}
     </h1>
-    <p class="text-black/80">
-      Find current news and updates from Epik Filmproduktion here. More entries
-      will follow.
+    <p class="mb-10 text-black/80">
+      Find current news and updates from Epik Filmproduktion here.
     </p>
+    <ul class="space-y-8">
+      {
+        news.map((entry) => (
+          <li class="border-b border-black/10 pb-8 last:border-0">
+            <time
+              class="block text-sm text-black/60"
+              datetime={entry.data.pubDate.toISOString()}
+            >
+              {entry.data.pubDate.toLocaleDateString("en-GB", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              })}
+            </time>
+            <p class="mt-2 text-black/90">{entry.data.bodyEn}</p>
+          </li>
+        ))
+      }
+    </ul>
   </article>
 </Layout>

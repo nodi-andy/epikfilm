@@ -1,5 +1,11 @@
 ---
+import { getCollection } from "astro:content";
 import Layout from "../features/layout/Layout.astro";
+
+const newsEntries = await getCollection("news");
+const news = newsEntries.sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
+);
 ---
 
 <Layout
@@ -9,9 +15,28 @@ import Layout from "../features/layout/Layout.astro";
 >
   <article class="container mx-auto max-w-3xl px-4 py-16">
     <h1 class="mb-8 text-3xl font-bold text-black">News</h1>
-    <p class="text-black/80">
+    <p class="mb-10 text-black/80">
       Aktuelle Meldungen und Neuigkeiten von Epik Filmproduktion finden Sie
-      hier. Weitere Einträge folgen.
+      hier.
     </p>
+    <ul class="space-y-8">
+      {
+        news.map((entry) => (
+          <li class="border-b border-black/10 pb-8 last:border-0">
+            <time
+              class="block text-sm text-black/60"
+              datetime={entry.data.pubDate.toISOString()}
+            >
+              {entry.data.pubDate.toLocaleDateString("de-DE", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              })}
+            </time>
+            <p class="mt-2 text-black/90">{entry.data.bodyDe}</p>
+          </li>
+        ))
+      }
+    </ul>
   </article>
 </Layout>

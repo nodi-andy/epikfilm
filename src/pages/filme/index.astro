@@ -1,11 +1,22 @@
 ---
 import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
 import Layout from "../../features/layout/Layout.astro";
-import { getFilms } from "../../content";
+import { getFilmImage } from "../../features/filme/images";
 import { t } from "@core/i18n";
 import { pathForLocale } from "@core/nav";
 
-const films = getFilms();
+const filmEntries = await getCollection("films");
+const films = filmEntries
+  .map((entry) => ({
+    slug: entry.id,
+    ...entry.data,
+    image: getFilmImage(entry.id),
+  }))
+  .filter(
+    (f): f is typeof f & { image: NonNullable<typeof f.image> } =>
+      f.image != null,
+  );
 ---
 
 <Layout
