@@ -1,6 +1,6 @@
 /**
- * Team collection – file-based Astro content, loaded from feature folder.
- * Images are resolved via getTeamImage(slug) from ./images.ts.
+ * Team collection – one file per locale per member (de/{slug}.md, en/{slug}.md).
+ * Entry id is "de/huseyin-tabak" or "en/huseyin-tabak". Images via getTeamImage(slug).
  */
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
@@ -8,14 +8,10 @@ import { glob } from "astro/loaders";
 const teamSchema = z.object({
   name: z.string(),
   role: z.string(),
-  roleEn: z.string().optional(),
   email: z.string().optional(),
   bio: z.string().optional(),
-  bioEn: z.string().optional(),
-  /** Filmography (DE): newline-separated entries, each entry "year\\ntitle\\ndetails" (3 lines). */
-  filmographyDe: z.string().optional(),
-  /** Filmography (EN): same format as filmographyDe. */
-  filmographyEn: z.string().optional(),
+  /** Newline-separated blocks; each block "year\\ntitle\\ndetails" or "---" between entries. */
+  filmography: z.string().optional(),
   imageWidth: z.number(),
   imageHeight: z.number(),
 });

@@ -7,8 +7,9 @@ import { t } from "@core/i18n";
 import { pathForLocale } from "@core/nav";
 
 const all = await getCollection("team");
+const deEntries = all.filter((e) => e.id.startsWith("de/"));
 const ordered = TEAM_SLUG_ORDER.map((slug) =>
-  all.find((e) => e.id === slug),
+  deEntries.find((e) => e.id === `de/${slug}`),
 ).filter(Boolean);
 ---
 
@@ -23,19 +24,20 @@ const ordered = TEAM_SLUG_ORDER.map((slug) =>
     </h1>
     <ul class="space-y-12">
       {
-        ordered.map((entry) => {
+        ordered.map((entry, index) => {
           if (!entry) return null;
-          const image = getTeamImage(entry.id);
+          const slug = entry.id.replace(/^de\//, "");
+          const image = getTeamImage(slug);
           const roleLine = entry.data.role ?? "";
           const email = entry.data.email;
+          const even = index % 2 === 1;
           return (
-            <li class="flex flex-col gap-4 border-b border-black/10 pb-12 last:border-0 md:flex-row md:items-center md:gap-8">
+            <li
+              class={`flex flex-col gap-4 border-b border-black/10 pb-12 last:border-0 md:flex-row md:items-center md:gap-8 ${even ? "md:flex-row-reverse" : ""}`}
+            >
               <div class="min-w-0 flex-[0_0_36%] md:max-w-[280px]">
                 {image && (
-                  <a
-                    href={pathForLocale(`/team/${entry.id}`, "de")}
-                    class="block"
-                  >
+                  <a href={pathForLocale(`/team/${slug}`, "de")} class="block">
                     <div class="aspect-square overflow-hidden rounded-full bg-black/5">
                       <Image
                         src={image}
@@ -51,7 +53,7 @@ const ordered = TEAM_SLUG_ORDER.map((slug) =>
               <div class="min-w-0 flex-1">
                 <h2 class="mb-1 text-xl font-bold text-black md:text-2xl">
                   <a
-                    href={pathForLocale(`/team/${entry.id}`, "de")}
+                    href={pathForLocale(`/team/${slug}`, "de")}
                     class="text-black no-underline hover:text-[#F5B619]"
                   >
                     {entry.data.name}
@@ -59,7 +61,7 @@ const ordered = TEAM_SLUG_ORDER.map((slug) =>
                 </h2>
                 <p class="dense-p text-sm text-black/80">
                   <a
-                    href={pathForLocale(`/team/${entry.id}`, "de")}
+                    href={pathForLocale(`/team/${slug}`, "de")}
                     class="text-black/80 no-underline hover:text-[#F5B619]"
                   >
                     {roleLine.split("\n").map((line, i) => (
@@ -76,12 +78,6 @@ const ordered = TEAM_SLUG_ORDER.map((slug) =>
                     )}
                   </a>
                 </p>
-                <a
-                  href={pathForLocale(`/team/${entry.id}`, "de")}
-                  class="mt-2 inline-block font-bold text-[#F5B619] no-underline hover:underline"
-                >
-                  {t("ui.readMore", "de")}
-                </a>
               </div>
             </li>
           );

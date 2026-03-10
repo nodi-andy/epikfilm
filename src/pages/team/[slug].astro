@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import { getCollection, getEntry } from "astro:content";
+import { getEntry } from "astro:content";
 import Layout from "../../features/layout/Layout.astro";
 import { parseFilmography } from "../../features/team/filmography";
 import { getTeamImage } from "../../features/team/members";
@@ -10,27 +10,27 @@ import { pathForLocale } from "@core/nav";
 export const prerender = true;
 
 export async function getStaticPaths() {
-  const entries = await getCollection("team");
-  return entries.map((e) => ({ params: { slug: e.id } }));
+  const { TEAM_SLUG_ORDER } = await import("../../features/team/order");
+  return TEAM_SLUG_ORDER.map((slug) => ({ params: { slug } }));
 }
 
 const { slug } = Astro.params;
 if (!slug) return Astro.redirect("/team");
 
-const entry = await getEntry("team", slug);
+const entry = await getEntry("team", `de/${slug}`);
 if (!entry) return Astro.redirect("/team");
 
-const image = getTeamImage(entry.id);
+const image = getTeamImage(slug);
 const data = entry.data;
 const roleLine = data.role ?? "";
 const bio = data.bio ?? "";
-const filmographyBlocks = parseFilmography(data.filmographyDe);
+const filmographyBlocks = parseFilmography(data.filmography);
 ---
 
 <Layout
   title={`${data.name} – Epik Filmproduktion`}
   locale="de"
-  pathWithoutLocale={`/team/${entry.id}`}
+  pathWithoutLocale={`/team/${slug}`}
 >
   <article class="container mx-auto max-w-5xl px-4 py-16">
     <header

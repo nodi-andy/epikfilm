@@ -1,10 +1,7 @@
 ---
 name: Gamze Tabak
-role: Buchhaltung
-roleEn: Accounting
+role: Accounting
 email: gtabak@epikfilm.com
-bio: ""
-bioEn: ""
 imageWidth: 1024
 imageHeight: 1024
 ---
