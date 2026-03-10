@@ -1,7 +1,20 @@
 /**
  * Team members – single source for list and detail pages.
- * Image paths under public/images/team/; Anna Splinter has no image on source (optional path).
+ * Images are imported from ./images/; Anna Splinter uses logo from layout.
  */
+import type { ImageMetadata } from "astro";
+import { logo as layoutLogo } from "../layout/images";
+
+import imgHuseyinTabak from "./images/huseyin-tabak.png";
+import imgMehmetAktas from "./images/mehmet-aktas.png";
+import imgKathrinRodemeier from "./images/kathrin-rodemeier.png";
+import imgRojHajo from "./images/roj-hajo.png";
+import imgAlexanderBohr from "./images/alexander-bohr.png";
+import imgGamzeTabak from "./images/gamze-tabak.png";
+
+const W = 600;
+const H = 600;
+
 export interface TeamMember {
   slug: string;
   name: string;
@@ -9,14 +22,10 @@ export interface TeamMember {
   roleEn?: string;
   bio?: string;
   bioEn?: string;
-  /** Path under public/ (e.g. /images/team/slug.png). Empty = no photo. */
-  image: string;
+  image: ImageMetadata;
   imageWidth: number;
   imageHeight: number;
 }
-
-const W = 600;
-const H = 600;
 
 export const teamMembers: TeamMember[] = [
   {
@@ -27,7 +36,7 @@ export const teamMembers: TeamMember[] = [
     bio: "Geschäftsführender Produzent und Gründer von Epik Filmproduktion. Hat mit seinen Filmen als Autor und Regisseur internationale Erfolge gefeiert.",
     bioEn:
       "Managing producer and founder of Epik Filmproduktion. Has celebrated international success with his films as writer and director.",
-    image: "/images/team/huseyin-tabak.png",
+    image: imgHuseyinTabak,
     imageWidth: W,
     imageHeight: H,
   },
@@ -39,7 +48,7 @@ export const teamMembers: TeamMember[] = [
     bio: "Autor und Produzent, Geschäftsführer der Berliner Produktionsfirma mîtosfilm, die sich auf internationale Ko-Produktionen spezialisiert.",
     bioEn:
       "Writer and producer, managing director of Berlin-based production company mîtosfilm, specializing in international co-productions.",
-    image: "/images/team/mehmet-aktas.png",
+    image: imgMehmetAktas,
     imageWidth: W,
     imageHeight: H,
   },
@@ -50,7 +59,7 @@ export const teamMembers: TeamMember[] = [
     roleEn: "Producer",
     bio: "Producerin bei Epik Filmproduktion.",
     bioEn: "Producer at Epik Filmproduktion.",
-    image: "/images/team/kathrin-rodemeier.png",
+    image: imgKathrinRodemeier,
     imageWidth: W,
     imageHeight: H,
   },
@@ -60,7 +69,7 @@ export const teamMembers: TeamMember[] = [
     role: "",
     bio: "Team bei Epik Filmproduktion.",
     bioEn: "Team at Epik Filmproduktion.",
-    image: "/images/logo/logo.png",
+    image: layoutLogo,
     imageWidth: 440,
     imageHeight: 314,
   },
@@ -70,7 +79,7 @@ export const teamMembers: TeamMember[] = [
     role: "",
     bio: "Team bei Epik Filmproduktion.",
     bioEn: "Team at Epik Filmproduktion.",
-    image: "/images/team/roj-hajo.png",
+    image: imgRojHajo,
     imageWidth: 1024,
     imageHeight: 1024,
   },
@@ -80,7 +89,7 @@ export const teamMembers: TeamMember[] = [
     role: "",
     bio: "Team bei Epik Filmproduktion.",
     bioEn: "Team at Epik Filmproduktion.",
-    image: "/images/team/alexander-bohr.png",
+    image: imgAlexanderBohr,
     imageWidth: 1024,
     imageHeight: 1024,
   },
@@ -90,7 +99,7 @@ export const teamMembers: TeamMember[] = [
     role: "",
     bio: "Team bei Epik Filmproduktion.",
     bioEn: "Team at Epik Filmproduktion.",
-    image: "/images/team/gamze-tabak.png",
+    image: imgGamzeTabak,
     imageWidth: 1024,
     imageHeight: 1024,
   },

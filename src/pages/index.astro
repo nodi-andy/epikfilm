@@ -1,6 +1,8 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../features/layout/Layout.astro";
 import Header from "../features/layout/Header.astro";
+import { logo, logoWidth, logoHeight } from "../features/layout/images";
 ---
 
 <Layout
@@ -14,13 +16,12 @@ import Header from "../features/layout/Header.astro";
     <Header locale="de" pathWithoutLocale="/" />
     <div class="flex flex-1 flex-col items-center justify-center px-4">
       <a href="/" class="mb-8 block" aria-hidden="true" tabindex="-1">
-        <img
-          src="/images/logo/logo.png"
+        <Image
+          src={logo}
           alt="Epik Filmproduktion"
           class="h-auto w-48 md:w-56"
-          width="440"
-          height="314"
-          fetchpriority="high"
+          width={logoWidth}
+          height={logoHeight}
         />
       </a>
     </div>

@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import { t, type Locale } from "@core/i18n";
 import { mainNavKeys, pathForLocale, basePathForLocale } from "@core/nav";
+import { logo } from "./images";
 
 interface Props {
   locale?: Locale;
@@ -26,7 +27,7 @@ const hrefEn = path === "/" ? "/en" : `/en${path}`;
       aria-label="Epik Filmproduktion – Startseite"
     >
       <Image
-        src="/images/logo/logo.png"
+        src={logo}
         alt="Epik Filmproduktion"
         class="h-10 w-auto md:h-12"
         width={165}
