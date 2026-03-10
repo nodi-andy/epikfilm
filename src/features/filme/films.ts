@@ -12,10 +12,7 @@ import imgSchwarzeRose from "./images/schwarze-rose.png";
 import imgVandals from "./images/vandals.jpeg";
 import imgGanzUnten from "./images/ganz-unten.png";
 import imgLuziferJunior from "./images/luzifer-junior.jpeg";
-import imgRoterWein from "./images/roter-wein.png";
 import imgDerLetzteDeutsche from "./images/der-letzte-deutsche.png";
-import imgNicolasEhret from "./images/nicolas-ehret.png";
-import imgUmutDag from "./images/umut-dag.png";
 
 export interface Film {
   slug: string;
@@ -130,19 +127,6 @@ export const films: Film[] = [
     imageHeight: 615,
   },
   {
-    slug: "roter-wein",
-    title: "Roter Wein",
-    titleEn: "Red Wine",
-    description: "Spielfilm in Entwicklung.",
-    descriptionEn:
-      "Malik (42), his father is Turkish and his mother Kurdish, is a successful war photographer and does not fear death. He has photographed many people who died shortly afterwards. With his photographs he wants to achieve something, change the world. But then, after a traumatic experience where he is severely wounded, Malik begins to question everything he thought he knew about life. He turns to alcohol and drugs and drifts away from the people he loves.",
-    status: "Spielfilm in Entwicklung",
-    statusEn: "Feature film in development",
-    image: imgRoterWein,
-    imageWidth: 640,
-    imageHeight: 375,
-  },
-  {
     slug: "der-letzte-deutsche",
     title: "Der letzte Deutsche",
     titleEn: "The Last German",
@@ -152,27 +136,6 @@ export const films: Film[] = [
     image: imgDerLetzteDeutsche,
     imageWidth: 640,
     imageHeight: 374,
-  },
-  {
-    slug: "nicolas-ehret",
-    title: "Nicolas Ehret",
-    titleEn: "Nicolas Ehret",
-    description: "Spielfilmprojekt von Epik Filmproduktion.",
-    descriptionEn:
-      "Nicolas Ehret was born in 1987 in Freiburg im Breisgau, Germany. In 2018 he graduated from Filmakademie Baden-Württemberg where he studied directing for cinema and TV. His films were shown at many important festivals and won several prizes. His diploma-film «Bike of a Boy» premiered at the 40th Max Ophüls Preis and had its international premiere at Camerimage 2019 in Torun. Nicolas Ehret lives in Cologne and works as a director and screenwriter.",
-    image: imgNicolasEhret,
-    imageWidth: 600,
-    imageHeight: 600,
-  },
-  {
-    slug: "umut-dag",
-    title: "Umut Dag",
-    titleEn: "Umut Dağ",
-    description: "Spielfilmprojekt von Epik Filmproduktion.",
-    descriptionEn: "Director and executive producer",
-    image: imgUmutDag,
-    imageWidth: 600,
-    imageHeight: 600,
   },
 ];
 
