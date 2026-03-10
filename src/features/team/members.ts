@@ -1,9 +1,8 @@
 /**
  * Team members – single source for list and detail pages.
- * Images are imported from ./images/; Anna Splinter uses logo from layout.
+ * Images are imported from ./images/.
  */
 import type { ImageMetadata } from "astro";
-import { logo as layoutLogo } from "../layout/images";
 
 import imgHuseyinTabak from "./images/huseyin-tabak.png";
 import imgMehmetAktas from "./images/mehmet-aktas.png";
@@ -62,16 +61,6 @@ export const teamMembers: TeamMember[] = [
     image: imgKathrinRodemeier,
     imageWidth: W,
     imageHeight: H,
-  },
-  {
-    slug: "anna-splinter",
-    name: "Anna Splinter",
-    role: "",
-    bio: "Team bei Epik Filmproduktion.",
-    bioEn: "Team at Epik Filmproduktion.",
-    image: layoutLogo,
-    imageWidth: 440,
-    imageHeight: 314,
   },
   {
     slug: "roj-hajo",

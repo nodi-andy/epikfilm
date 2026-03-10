@@ -19,7 +19,7 @@ import { pathForLocale } from "@core/nav";
       {
         teamMembers.map((member) => (
           <li class="flex flex-col gap-4 border-b border-black/10 pb-12 last:border-0 md:flex-row md:gap-8">
-            <div class="h-48 w-48 shrink-0 overflow-hidden rounded bg-black/5 md:h-56">
+            <div class="h-48 w-48 shrink-0 overflow-hidden rounded-full bg-black/5 md:h-56 md:w-56">
               <Image
                 src={member.image}
                 alt={member.name}
