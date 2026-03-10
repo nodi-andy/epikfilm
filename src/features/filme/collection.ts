@@ -1,6 +1,6 @@
 /**
- * Film projects – single source for list and detail pages.
- * Images are imported from ./images/ for use with Astro Image.
+ * Films collection – programmatic collection for Astro content layer.
+ * Single source of film data; images from ./images/.
  */
 import type { ImageMetadata } from "astro";
 
@@ -18,34 +18,30 @@ export interface Film {
   slug: string;
   title: string;
   titleEn?: string;
-  /** Short blurb for list (DE). */
   shortDescription: string;
-  /** Short blurb for list (EN). */
   shortDescriptionEn?: string;
-  /** Full description for detail page (DE). */
   description: string;
-  /** Full description for detail page (EN). */
   descriptionEn?: string;
   status?: string;
   statusEn?: string;
-  /** Funding, co-production, credits (DE). Shown on detail page. */
   detailsDe?: string;
-  /** Funding, co-production, credits (EN). Shown on detail page. */
   detailsEn?: string;
+  imageCreditDe?: string;
+  imageCreditEn?: string;
   image: ImageMetadata;
   imageWidth: number;
   imageHeight: number;
 }
 
-export const films: Film[] = [
+const films: Film[] = [
   {
     slug: "morgen-war-krieg",
     title: "Morgen war Krieg",
     titleEn: "Tomorrow was War",
     shortDescription:
-      "Die EU ist zerbrochen und in Deutschland bilden rechts-populistische Kräfte eine neue Regierung. Krieg steht bevor.",
+      "Die EU ist zerbrochen, und in Deutschland bilden rechtspopulistische Kräfte eine neue Regierung. Krieg steht bevor. Jonas (Enno Trebs) desertiert und versteckt sich zusammen mit seiner Schwester (Naila Schuberth) bei seinem Vater Stuber (Ulrich Matthes), zu dem er seit seiner Kindheit keinen Kontakt mehr hatte. Doch allein beim Versuch, \u201Eauf der richtigen Seite der Geschichte\u201C zu stehen, eskaliert die Situation und führt zu einer Katastrophe, noch bevor der Krieg überhaupt begonnen hat.",
     shortDescriptionEn:
-      "The EU is broken up and right-wing populist forces are building a new government in Germany. War is on the horizon.",
+      'The EU has collapsed, and right-wing populist forces have formed a new government in Germany. War is imminent. Jonas (Enno Trebs) deserts and hides together with his sister (Naila Schuberth) at his father Stuber\'s (Ulrich Matthes) place, with whom he has had no contact since childhood. Yet simply in trying to "be on the right side of history", the situation escalates and leads to a catastrophe—before the war has even begun.',
     description:
       "Die EU ist zerbrochen und in Deutschland bilden rechts-populistische Kräfte eine neue Regierung. Krieg steht bevor. Jonas (33), der nichts kennt als Frieden, Wohlstand und Sicherheit, soll eingezogen werden. Er desertiert, um seine Überzeugungen und seinen Glauben an den Frieden nicht aufgeben zu müssen und versteckt sich bei seinem Vater Stuber, zu dem er seit seiner Kindheit keinen Kontakt mehr hatte. Als er diesen kennenlernt, offenbart sich eine Verknüpfung der Generationen bis hin zum vergangenen Krieg und Jonas begreift, dass seine Identität, sein Selbstbild und beide Kriege untrennbar miteinander in Verbindung stehen. Als er einem flüchtenden Fremden seine Hilfe verspricht und die Feldjäger ihm auf die Spur kommen, spitzen sich die Auseinandersetzungen mit seinem Vater zu, der nicht bereit ist, seine eigene Sicherheit weiter aufs Spiel zu setzen. Die Situation eskaliert und führt zu einer Katastrophe, in der sich Jonas aus Überforderung, Enttäuschung und Angst schuldig macht, noch bevor der Krieg überhaupt begonnen hat. Jonas begibt sich auf die Suche nach einem Umgang mit seiner zerbrochenen Identität in einer sich verändernden Welt.",
     descriptionEn:
@@ -67,9 +63,9 @@ export const films: Film[] = [
     status: "Film, in Pre-Production",
     statusEn: "Film, in Pre-Production",
     shortDescription:
-      "Das Leben des gutherzigen und pflichtbewussten Amir ist, wie das Leben so vieler Afghaninnen und Afghanen, von einer großen Leere geprägt.",
+      "Februar 1992. Die afghanische Hauptstadt Kabul steht kurz davor, sich für immer zu verändern. Im Hinterland kämpfen islamistische Warlords und Mudschaheddin um die Macht und rücken immer weiter Richtung Kabul vor. Inmitten dieser von großer Unsicherheit geprägten Atmosphäre begibt sich der Postbote Amir, tagein, tagaus mit seinem Fahrrad auf seine gewohnte Route, um den Menschen in Kabul ihre Post zu bringen.",
     shortDescriptionEn:
-      "Amir's life, like the lives of so many Afghans, has a massive absence in it: His teenage son Dilshad was killed in a rocket attack.",
+      "February 1992. Afghanistan's captital Kabul is about to change forever. Islamist warlords and mujaheddin are fighting for power in the hinterlands and are moving in on Kabul. In this atmosphere of great uncertainty the postman Amir goes about the city delivering letters on his daily route.",
     description:
       "Das Leben des gutherzigen und pflichtbewussten Amir ist, wie das Leben so vieler Afghaninnen und Afghanen, von einer großen Leere geprägt: Sein Sohn Dilshad wurde im Teenageralter bei einem Raketenangriff getötet und die Familie bricht nach dieser Tragödie auseinander. Amirs Frau Nazira zieht sich in eine stille Welt zurück, in der sie die Realität kaum noch an sich herankommen lässt. Seine Tochter Fauzia kann den Haushalt gerade so am Laufen halten und sein zweiter Sohn, Farhad, macht Amir nur Ärger, da er nicht aufhören will, mit der Tochter des Nachbarn zu flirten. Seine Arbeit als Postbote ist das Einzige, was Amir ein wenig Frieden schenkt und ein Stück Normalität zurückgibt. Auf seiner täglichen Route durch Kabul trifft Amir auf die verschiedensten Menschen und überbringt ihnen Neuigkeiten von ihren Verwandten und Freunden im Ausland. Sein Besuch ist für sie ein Lichtblick, eine kleine Flucht aus dem düsteren Alltag, und Amir ist überall ein gern gesehener Gast. Beim Postamt werden die Briefe aus dem Ausland von Silay geöffnet, gelesen und kontrolliert, die von der Regierung hierfür bewusst eingesetzt wird. Als sein Sohn Farhad in Schwierigkeiten gerät, ist Amir gezwungen, Silay um Hilfe zu bitten. Inmitten der Eroberung Kabuls durch die Mudschaheddin, wodurch seine Route mittlerweile einem Minenfeld ähnelt, muss Amir sich zwischen seinem Gewissen und der brutalen Welt, in der er lebt, entscheiden.",
     descriptionEn:
@@ -78,6 +74,8 @@ export const films: Film[] = [
       "In Koproduktion mit dem ZDF\nBuch: Asad Hussain\nRegie: Siddiq Barmak",
     detailsEn:
       "Co-production with ZDF\nScript: Asad Hussain\nDirector: Siddiq Barmak",
+    imageCreditDe: "Shotdeck",
+    imageCreditEn: "Shotdeck",
     image: imgThePostman,
     imageWidth: 1024,
     imageHeight: 614,
@@ -89,9 +87,9 @@ export const films: Film[] = [
     status: "Film, in Vorbereitung",
     statusEn: "film, in preparation",
     shortDescription:
-      "Alex (17) steht haltlos zwischen zwei Kulturen. Bez (17) verändert sein Leben.",
+      "Alex (17) steht haltlos zwischen zwei Kulturen. Bez (17) verändert sein Leben. Ihre gemeinsame Freundschaft lebt von Gewalt und Ausbruch. Doch unter der brutalen Oberfläche versteckt sich eine tiefere Abhängigkeit als den beiden bewusst ist.",
     shortDescriptionEn:
-      "Alex (17) doesn't look like his name is Alex. He lives with his mother Simone, a music teacher, in a high-rise at the edge of town.",
+      "Alex (17) is adrift between two cultures. Bez (17) changes his life. Their friendship lives on violence and escapism. But beyond the shallow surface hides a deeper dependence than both are aware of.",
     description:
       "Alex (17) steht haltlos zwischen zwei Kulturen. Bez (17) verändert sein Leben. Ihre gemeinsame Freundschaft lebt von Gewalt und Ausbruch. Doch unter der brutalen Oberfläche versteckt sich eine tiefere Abhängigkeit als den beiden bewusst ist.",
     descriptionEn:
@@ -110,9 +108,9 @@ export const films: Film[] = [
     status: "Film, in Vorbereitung",
     statusEn: "film, in preparation",
     shortDescription:
-      "Das Leben der Kinderbuchautorin Melda wird durch einen erschütternden Vorfall auf den Kopf gestellt.",
+      "Das Leben der Kinderbuchautorin Melda wird durch einen erschütternden Vorfall auf den Kopf gestellt. Doch anstatt den Boden unter den Füßen zu verlieren, kämpft sie für ihre Freiheit und Selbstbestimmung, wodurch die Ehe zu ihrem Mann Adnan erste, tiefe Brüche erfährt.",
     shortDescriptionEn:
-      "Melda (40) is a successful children's book author and columnist who tirelessly advocates for migrant girls, feminist perspectives and social justice.",
+      "The life of children's book author Melda is turned upside down by a shocking incident. But instead of losing her footing, she fights for her freedom and self-determination, causing her marriage to her husband Adnan to experience its first deep cracks.",
     description:
       "Das Leben der Kinderbuchautorin Melda wird durch einen erschütternden Vorfall auf den Kopf gestellt. Doch anstatt den Boden unter den Füßen zu verlieren, kämpft sie für ihre Freiheit und Selbstbestimmung, wodurch die Ehe zu ihrem Mann Adnan erste, tiefe Brüche erfährt.",
     descriptionEn:
@@ -121,6 +119,8 @@ export const films: Film[] = [
       "Drehbuch gefördert durch die Film- und Medienstiftung NRW\nBuch und Regie: Süheyla Schwenk",
     detailsEn:
       "The script is supported by the Film und Medienstiftung NRW\nScript & director: Süheyla Schwenk",
+    imageCreditDe: "Shotdeck",
+    imageCreditEn: "Shotdeck",
     image: imgZeitDerDrachen,
     imageWidth: 1024,
     imageHeight: 615,
@@ -132,9 +132,9 @@ export const films: Film[] = [
     status: "Serie, in Entwicklung",
     statusEn: "series, in development",
     shortDescription:
-      "Karagül versucht verzweifelt sich aus den patriarchalen und gesellschaftlichen Strukturen als verwitwete Prostituierte in der Türkei zu befreien und kommt als eine der ersten Gastarbeiterinnen Anfang der 1960er Jahre nach Deutschland.",
+      "Karagül versucht verzweifelt sich aus den patriarchalen und gesellschaftlichen Strukturen als verwitwete Prostituierte in der Türkei zu befreien und kommt als eine der ersten Gastarbeiterinnen Anfang der 1960er Jahre nach Deutschland. Hier versucht sie sich ein neues Leben für ihre Tochter und Mutter aufzubauen und kämpft dabei nicht nur gegen ihre Vergangenheit, sondern auch um ihre Würde als Frau.",
     shortDescriptionEn:
-      "Karagül (25), a single mother, works as a prostitute in a brothel in Istanbul. In 1961, with the recruitment agreements between Germany and Turkey, a new opportunity arises for Karagül.",
+      "Karagül, a widowed prostitute, is desperately trying to break free from the patriarchal and social structures in Turkey. She is one of the first migrant workers to come to Germany in the 1960s where she tries to build a new life for her daughter and her mother; all the while fighting against her past and for her honour as a woman.",
     description:
       "Karagül versucht verzweifelt sich aus den patriarchalen und gesellschaftlichen Strukturen als verwitwete Prostituierte in der Türkei zu befreien und kommt als eine der ersten Gastarbeiterinnen Anfang der 1960er Jahre nach Deutschland. Hier versucht sie sich ein neues Leben für ihre Tochter und Mutter aufzubauen und kämpft dabei nicht nur gegen ihre Vergangenheit, sondern auch um ihre Würde als Frau.",
     descriptionEn:
@@ -154,11 +154,11 @@ export const films: Film[] = [
     status: "Serie, in Entwicklung",
     statusEn: "series, in development",
     shortDescription:
-      "1999. Die „Vandals“, fünf unzertrennliche Freunde, wollen zur letzten großen Party des Jahrtausends im einzigen Club ihrer Kleinstadt.",
+      "1999. Die \u201EVandals\u201C, fünf unzertrennliche Freunde, wollen zur letzten großen Party des Jahrtausends im einzigen Club ihrer Kleinstadt. Sie wissen nicht, dass es ihre letzte Nacht sein wird…",
     shortDescriptionEn:
-      "It's early morning. The sunrise illuminates the empty road. A red Ford Fiesta is standing at an intersection.",
+      '1999. The "Vandals", five inseparable friends, want to go to the last big party of the millennium at the only club in their small town. They don\'t know it will be their last night…',
     description:
-      "1999. Die „Vandals“, fünf unzertrennliche Freunde, wollen zur letzten großen Party des Jahrtausends im einzigen Club ihrer Kleinstadt. Sie wissen nicht, dass es ihre letzte Nacht sein wird…",
+      "1999. Die \u201EVandals\u201C, fünf unzertrennliche Freunde, wollen zur letzten großen Party des Jahrtausends im einzigen Club ihrer Kleinstadt. Sie wissen nicht, dass es ihre letzte Nacht sein wird…",
     descriptionEn:
       "It's early morning. The sunrise illuminates the empty road. A red Ford Fiesta is standing at an intersection. Five young men and a young woman between 19 and 21 are crammed into the small car. It was the night of their lives. Suddenly, a car crashes into the side of the Ford Fiesta. Within one second the world turns upside down, the Ford flips over, catches fire. Everyone dies! Twelve hours earlier. Saturday night. The weekend. The five boys of the clique «Vandals» have known each other since kindergarten. In 1998, they won the German street soccer championship with their team. An unforgettable event for the boys but in their small town no one cares. They want to go to the last big party at the only club in town, the Cockpit. But the Cockpit's doors are like a gate to another world where they are not welcome. Wanting one last unforgettable night together, the boys don't leave any stone unturned to find a way to get into the club and finally become a part of (the partying) society. It's going to be the night of their lives. One last time.",
     detailsDe: "In Koproduktion mit Moovie\nBuch & Regie: Hüseyin Tabak",
@@ -174,17 +174,19 @@ export const films: Film[] = [
     status: "Film, in Entwicklung",
     statusEn: "film, in development",
     shortDescription:
-      "Der investigative Journalist Günter Wallraff schleicht sich in den 80ern über fast drei Jahre als türkischer Arbeiter „Ali“ in die verschiedensten Bereiche der deutschen Gesellschaft ein.",
+      "Der investigative Journalist Günter Wallraff schleicht sich in den 80ern über fast drei Jahre als türkischer Arbeiter \u201EAli\u201C in die verschiedensten Bereiche der deutschen Gesellschaft ein, um soziale Missstände aufzudecken. Dabei setzt er nicht nur seine Gesundheit aufs Spiel, sondern verliert sich auch immer mehr in der Rolle des Ali, sodass er am Ende nicht mehr weiß, wer er wirklich ist.",
     shortDescriptionEn:
-      "Günter Wallraff has dedicated his life to uncovering social ills and has repeatedly slipped into different roles over the years.",
+      'For almost three years in the 1980s, investigative journalist Günter Wallraff sneaks into various areas of German society as Turkish labourer "Ali" to uncover social ills. In doing so, he not only jeopardises his health, but also loses himself more and more in the role of Ali, so that in the end he no longer knows who he really is.',
     description:
-      "Der investigative Journalist Günter Wallraff schleicht sich in den 80ern über fast drei Jahre als türkischer Arbeiter „Ali“ in die verschiedensten Bereiche der deutschen Gesellschaft ein, um soziale Missstände aufzudecken. Dabei setzt er nicht nur seine Gesundheit aufs Spiel, sondern verliert sich auch immer mehr in der Rolle des Ali, sodass er am Ende nicht mehr weiß, wer er wirklich ist.",
+      "Der investigative Journalist Günter Wallraff schleicht sich in den 80ern über fast drei Jahre als türkischer Arbeiter \u201EAli\u201C in die verschiedensten Bereiche der deutschen Gesellschaft ein, um soziale Missstände aufzudecken. Dabei setzt er nicht nur seine Gesundheit aufs Spiel, sondern verliert sich auch immer mehr in der Rolle des Ali, sodass er am Ende nicht mehr weiß, wer er wirklich ist.",
     descriptionEn:
       'Günter Wallraff has dedicated his life to uncovering social ills and has repeatedly slipped into different roles over the years. In 1983, Wallraff takes on the role of his life, that of the Turkish labourer Ali. As Ali, Wallraff infiltrates the most diverse areas of German society, working at McDonald\'s, on various building sites and as a temporary labourer at Thyssen. In the process, he repeatedly experiences exploitation, marginalisation, disregard and hatred. Despite all the seriousness, Wallraff as Ali also repeatedly finds himself in absurd situations, be it in his attempts to be baptised in the Catholic Church or as a "terminally ill" man who wants to plan his own funeral and is exploited even in the face of death. Wallraff puts his health at risk for his investigative drive during the hard work in the steelworks and the boundaries between his own self and Ali become so blurred over time that his wife leaves him and even his own mother does not recognise him. When the boss of the temporary labour company forces him to choose five Turks to carry out a life-threatening assignment at a defective nuclear power plant, Wallraff reaches his moral limits. He prepares one of the biggest deceptive manoeuvres of his 20-year career, which will be the end of his journey as Ali.',
     detailsDe:
       "Basierend auf dem Buch von Günter Wallraff\nBuch & Regie: Hüseyin Tabak",
     detailsEn:
       "Based on the book by Günter Wallraff\nScript & director: Hüseyin Tabak",
+    imageCreditDe: "Günter Wallraff",
+    imageCreditEn: "Günter Wallraff",
     image: imgGanzUnten,
     imageWidth: 640,
     imageHeight: 375,
@@ -196,17 +198,19 @@ export const films: Film[] = [
     status: "Film, in Entwicklung",
     statusEn: "film, in development",
     shortDescription:
-      "Der Teufel hat ein Problem. Sein Sohn Luzifer junior, von allen Luzie genannt, ist viel zu lieb, um später einmal die Leitung der Hölle zu übernehmen.",
+      "Der Teufel hat ein Problem. Sein Sohn Luzifer junior, von allen Luzie genannt, ist viel zu lieb, um später einmal die Leitung der Hölle zu übernehmen. Eine Lösung muss her und die ist schnell gefunden: Luzie wird auf ein Menschen-Internat auf der Erde geschickt. Denn wo könnte man das Bösesein besser lernen als \u201Eoben\u201C bei den Menschen?",
     shortDescriptionEn:
-      "Actually, life in hell couldn't be better for the devil and his demon employees. But there is one thing that worries the devil: his son Luzie is far too sweet.",
+      'The devil has a problem. His son Lucifer junior, known to everyone as Luzie, is far too sweet to take over the management of hell one day. A solution has to be found and it is found quickly: Luzie is sent to a human boarding school on Earth. After all, where better to learn how to be evil than "up there" with the humans?',
     description:
-      "Der Teufel hat ein Problem. Sein Sohn Luzifer junior, von allen Luzie genannt, ist viel zu lieb, um später einmal die Leitung der Hölle zu übernehmen. Eine Lösung muss her und die ist schnell gefunden: Luzie wird auf ein Menschen-Internat auf der Erde geschickt. Denn wo könnte man das Bösesein besser lernen als „oben“ bei den Menschen?",
+      "Der Teufel hat ein Problem. Sein Sohn Luzifer junior, von allen Luzie genannt, ist viel zu lieb, um später einmal die Leitung der Hölle zu übernehmen. Eine Lösung muss her und die ist schnell gefunden: Luzie wird auf ein Menschen-Internat auf der Erde geschickt. Denn wo könnte man das Bösesein besser lernen als \u201Eoben\u201C bei den Menschen?",
     descriptionEn:
       "Actually, life in hell couldn't be better for the devil and his demon employees. Tormenting people 24 hours a day, seven days a week... What could be better? But there is one thing that worries the devil: his son Luzie is far too sweet and that is exactly the wrong character trait for his offspring, who is supposed to take over the management of hell one day. Luzie has to learn to be just as mean and spiteful as his father. And then Uncle Gabriel has the perfect idea: Luzie should go to a human boarding school to learn how to be evil. Together with his little pet demon Cornibus, who can transform into any animal imaginable, Luzie climbs up from the underworld to earth. Once at the top, Luzie immediately realises that things are different here than down in hell. But instead of joining the school villain Torben and his gang, Luzie prefers to make friends with the quirky Aaron, the loyal Gustav and the cheeky Lilly. And soon life in hell catches up with Luzie on earth. Demonic forces are wreaking havoc and poisoning people's moods. But Luzie and his friends track down the culprit and a showdown ensues in which everything is at stake.",
     detailsDe:
       "Treatment gefördert von der FFA\nBasierend auf der Buchreihe von Jochen Till\nBuch & Regie: Hüseyin Tabak",
     detailsEn:
       "Treatment funded by the FFA\nBased on the book series by Jochen Till\nScript & director: Hüseyin Tabak",
+    imageCreditDe: "Shotdeck",
+    imageCreditEn: "Shotdeck",
     image: imgLuziferJunior,
     imageWidth: 1024,
     imageHeight: 615,
@@ -216,9 +220,9 @@ export const films: Film[] = [
     title: "Roter Wein",
     titleEn: "Red Wine",
     shortDescription:
-      "Malik (42), der Vater Türke, die Mutter Kurdin, ist erfolgreicher Kriegsfotograf und scheut den Tod nicht.",
+      "Malik ist erfolgreicher Kriegsfotograf, der bei einem traumatischen Erlebnis schwer verletzt wird, sich daraufhin sozial isoliert und seine Sorgen in Alkohol ertränkt. Als dann noch sein atheistischer Vater stirbt und religiös beerdigt werden soll, entführt er seine Leiche und es beginnt eine Reise, in der Malik sich seinen Dämonen, Träumen und Ängsten stellen muss.",
     shortDescriptionEn:
-      "Malik (42), his father is Turkish and his mother Kurdish, is a successful war photographer and does not fear death.",
+      "Malik is a successful war photographer, who isolated himself and only found solace in alcohol after he had been severely injured. Then his father, an atheist, dies and is about to get a religious burial. So, Malik abducts the body and goes on a journey where he has to face his demons, dreams and fears.",
     description:
       "Malik (42), der Vater Türke, die Mutter Kurdin, ist erfolgreicher Kriegsfotograf und scheut den Tod nicht. Er hat vor seiner Linse viele Menschen fotografiert, die kurz darauf gestorben sind. Er möchte durch seine Fotos etwas bewirken, die Welt verändern. Doch nach einem traumatischen Erlebnis bei einem seiner Einsätze, bei dem auch er schwer verletzt wird, stellt er alles, was er über die Welt und das Leben zu wissen glaubte, in Frage. Er flüchtet sich in Alkohol und Drogen, entfernt sich von den Menschen, die er liebt. Kurze Zeit später bekommt Malik einen Anruf: Sein Vater wurde bei einem Anschlag auf einen türkischen Lebensmittelladen in Köln ermordet. Maliks entfremdeter Bruder, Fatih, hat die Leiche des Vaters in die Türkei überführen lassen, um ihn dort in einer religiösen Zeremonie begraben zu lassen. Malik reist in die Türkei, um sich vom Vater zu verabschieden, den er damals im Streit verlassen hat. Alte, scheinbar unlösbare Konflikte zwischen den Brüdern brechen wieder auf und in einem dramatischen Zwischenfall fällt Malik in einen Schwebezustand zwischen Leben und Tod. Es beginnt eine Reise in die Tiefen von Maliks Bewusstsein, in der er sich seinen Dämonen und seinen zerbrochenen Beziehungen stellen muss. Nun muss er sich entscheiden: Will er leben oder sterben, atmen oder ertrinken, lieben oder hassen?",
     descriptionEn:
@@ -232,6 +236,10 @@ export const films: Film[] = [
     imageHeight: 375,
   },
 ];
+
+export function getFilms(): Film[] {
+  return films;
+}
 
 export function getFilmBySlug(slug: string): Film | undefined {
   return films.find((f) => f.slug === slug);

@@ -1,14 +1,14 @@
 ---
 import { Image } from "astro:assets";
 import Layout from "../../../features/layout/Layout.astro";
-import { getFilmBySlug, type Film } from "../../../features/filme/films";
+import { getFilms, getFilmBySlug, type Film } from "../../../content";
 import { t } from "@core/i18n";
 import { pathForLocale } from "@core/nav";
 
 export const prerender = true;
 
 export async function getStaticPaths() {
-  const { films } = await import("../../../features/filme/films");
+  const films = getFilms();
   return films.map((film) => ({ params: { slug: film.slug } }));
 }
 
@@ -35,6 +35,13 @@ if (!film) {
           height={film.imageHeight}
           class="w-full object-cover"
         />
+        {
+          (film.imageCreditEn ?? film.imageCreditDe) && (
+            <p class="mt-2 text-sm text-black/60">
+              Image source: {film.imageCreditEn ?? film.imageCreditDe}
+            </p>
+          )
+        }
       </div>
       <h1 class="text-3xl font-bold text-black">
         {
