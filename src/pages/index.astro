@@ -3,13 +3,19 @@ import Layout from "../features/layout/Layout.astro";
 import Header from "../features/layout/Header.astro";
 ---
 
-<Layout title="Epik Filmproduktion" showFooter={false} showHeader={false}>
+<Layout
+  title="Epik Filmproduktion"
+  showFooter={false}
+  showHeader={false}
+  locale="de"
+  pathWithoutLocale="/"
+>
   <div class="flex min-h-screen flex-col items-center justify-center bg-white">
-    <Header />
+    <Header locale="de" pathWithoutLocale="/" />
     <div class="flex flex-1 flex-col items-center justify-center px-4">
       <a href="/" class="mb-8 block" aria-hidden="true" tabindex="-1">
         <img
-          src="/logo.png"
+          src="/images/logo/logo.png"
           alt="Epik Filmproduktion"
           class="h-auto w-48 md:w-56"
           width="440"

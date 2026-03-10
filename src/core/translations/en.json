@@ -1,0 +1,25 @@
+{
+  "nav": {
+    "projekte": "Projects",
+    "productionService": "Production Service",
+    "news": "News",
+    "uberUns": "About us",
+    "team": "Team",
+    "kontakt": "Contact"
+  },
+  "legal": {
+    "impressum": "Imprint",
+    "datenschutz": "Privacy"
+  },
+  "ui": {
+    "readMore": "Read more…",
+    "backToProjects": "← Back to projects",
+    "backToTeam": "← Back to team",
+    "projectsTitle": "Projects",
+    "teamTitle": "Team",
+    "newsTitle": "News",
+    "contactTitle": "Contact",
+    "aboutTitle": "About us",
+    "productionServiceTitle": "Production Service"
+  }
+}

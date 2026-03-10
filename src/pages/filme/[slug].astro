@@ -1,6 +1,9 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../../features/layout/Layout.astro";
 import { getFilmBySlug, type Film } from "../../features/filme/films";
+import { t } from "@core/i18n";
+import { pathForLocale } from "@core/nav";
 
 export const prerender = true;
 
@@ -17,9 +20,22 @@ if (!film) {
 }
 ---
 
-<Layout title={`${film.title} – Epik Filmproduktion`}>
+<Layout
+  title={`${film.title} – Epik Filmproduktion`}
+  locale="de"
+  pathWithoutLocale={`/filme/${film.slug}`}
+>
   <article class="container mx-auto max-w-3xl px-4 py-16">
     <header class="mb-8">
+      <div class="mb-4 overflow-hidden rounded bg-black/5">
+        <Image
+          src={film.image}
+          alt={film.title}
+          width={film.imageWidth}
+          height={film.imageHeight}
+          class="w-full object-cover"
+        />
+      </div>
       <h1 class="text-3xl font-bold text-black">{film.title}</h1>
       {film.status && <p class="mt-2 text-black/70">{film.status}</p>}
     </header>
@@ -28,10 +44,10 @@ if (!film) {
     </div>
     <p class="mt-8">
       <a
-        href="/filme"
+        href={pathForLocale("/filme", "de")}
         class="font-bold text-[#F5B619] no-underline hover:underline"
       >
-        ← Zurück zu Projekten
+        {t("ui.backToProjects", "de")}
       </a>
     </p>
   </article>

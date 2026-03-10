@@ -1,6 +1,9 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../../features/layout/Layout.astro";
 import { getMemberBySlug, type TeamMember } from "../../features/team/members";
+import { t } from "@core/i18n";
+import { pathForLocale } from "@core/nav";
 
 export const prerender = true;
 
@@ -17,16 +20,20 @@ if (!member) {
 }
 ---
 
-<Layout title={`${member.name} – Epik Filmproduktion`}>
+<Layout
+  title={`${member.name} – Epik Filmproduktion`}
+  locale="de"
+  pathWithoutLocale={`/team/${member.slug}`}
+>
   <article class="container mx-auto max-w-3xl px-4 py-16">
     <header class="mb-8 flex flex-col gap-4 md:flex-row md:gap-8">
       <div class="h-64 w-64 shrink-0 overflow-hidden rounded bg-black/5">
-        <img
-          src="/logo.png"
-          alt=""
-          class="h-full w-full object-contain p-4"
-          width="256"
-          height="256"
+        <Image
+          src={member.image}
+          alt={member.name}
+          width={member.imageWidth}
+          height={member.imageHeight}
+          class="h-full w-full object-cover"
         />
       </div>
       <div>
@@ -43,10 +50,10 @@ if (!member) {
     }
     <p class="mt-8">
       <a
-        href="/team"
+        href={pathForLocale("/team", "de")}
         class="font-bold text-[#F5B619] no-underline hover:underline"
       >
-        ← Zurück zum Team
+        {t("ui.backToTeam", "de")}
       </a>
     </p>
   </article>

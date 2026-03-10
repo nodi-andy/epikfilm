@@ -1,0 +1,29 @@
+---
+import Layout from "../../features/layout/Layout.astro";
+import { t } from "@core/i18n";
+---
+
+<Layout
+  title="Contact – Epik Filmproduktion"
+  locale="en"
+  pathWithoutLocale="/kontakt"
+>
+  <article class="container mx-auto max-w-2xl px-4 py-16 text-center">
+    <h1 class="mb-10 text-3xl font-bold text-black">
+      {t("ui.contactTitle", "en")}
+    </h1>
+    <div class="prose prose-lg mx-auto max-w-none text-black">
+      <p class="font-bold">Epik Filmproduktion GmbH</p>
+      <p>Bahnhofstraße 33<br />32130 Enger</p>
+      <p>Phone: 05224/9720925</p>
+      <p>
+        <a
+          href="mailto:office@epikfilm.com"
+          class="text-[#F5B619] underline hover:no-underline"
+        >
+          office@epikfilm.com
+        </a>
+      </p>
+    </div>
+  </article>
+</Layout>

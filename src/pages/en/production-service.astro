@@ -1,0 +1,35 @@
+---
+import Layout from "../../features/layout/Layout.astro";
+import { t } from "@core/i18n";
+---
+
+<Layout
+  title="Production Service – Epik Filmproduktion"
+  locale="en"
+  pathWithoutLocale="/production-service"
+>
+  <article class="container mx-auto max-w-3xl px-4 py-16">
+    <h1 class="mb-8 text-3xl font-bold text-black">
+      {t("ui.productionServiceTitle", "en")}
+    </h1>
+    <div class="prose prose-lg max-w-none text-black">
+      <p>
+        Our work also includes production services for international film
+        projects in the Kurdish Region of Iraq and in Turkey. We support
+        productions on the ground with a multilingual, highly experienced film
+        team and close cooperation with local government bodies, security firms,
+        distributors, and an extensive pool of props, costumes, and technical
+        equipment. Thanks to our regional roots and long-standing partnerships,
+        we enable efficient, safe, and creatively ambitious implementations in
+        complex production environments.
+      </p>
+      <p>
+        Contact: <a
+          href="mailto:office@epikfilm.com"
+          class="text-[#F5B619] underline hover:no-underline"
+          >office@epikfilm.com</a
+        >
+      </p>
+    </div>
+  </article>
+</Layout>

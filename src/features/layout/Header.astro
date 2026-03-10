@@ -1,5 +1,19 @@
 ---
-import { mainNav } from "@core/nav";
+import { Image } from "astro:assets";
+import { t, type Locale } from "@core/i18n";
+import { mainNavKeys, pathForLocale, basePathForLocale } from "@core/nav";
+
+interface Props {
+  locale?: Locale;
+  pathWithoutLocale?: string;
+}
+
+const { locale = "de", pathWithoutLocale } = Astro.props;
+
+const homeHref = basePathForLocale(locale) || "/";
+const path = pathWithoutLocale ?? "/";
+const hrefDe = path === "/" ? "/" : path;
+const hrefEn = path === "/" ? "/en" : `/en${path}`;
 ---
 
 <header class="border-b border-black/10 bg-white">
@@ -7,33 +21,52 @@ import { mainNav } from "@core/nav";
     class="container mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 md:py-6"
   >
     <a
-      href="/"
+      href={homeHref}
       class="flex items-center gap-2 no-underline"
       aria-label="Epik Filmproduktion – Startseite"
     >
-      <img
-        src="/logo.png"
+      <Image
+        src="/images/logo/logo.png"
         alt="Epik Filmproduktion"
         class="h-10 w-auto md:h-12"
-        width="165"
-        height="118"
-        fetchpriority="high"
+        width={165}
+        height={118}
       />
     </a>
     <nav
       class="flex flex-wrap items-center gap-1 md:gap-2"
-      aria-label="Hauptmenü"
+      aria-label={locale === "de" ? "Hauptmenü" : "Main menu"}
     >
       {
-        mainNav.map((item) => (
+        mainNavKeys.map((item) => (
           <a
-            href={item.href}
+            href={pathForLocale(item.path, locale)}
             class="rounded px-3 py-2 text-sm font-bold text-black no-underline transition-colors hover:bg-black/5 md:px-4 md:text-base"
           >
-            {item.label}
+            {t(item.key, locale)}
           </a>
         ))
       }
+      <span
+        class="ml-2 flex gap-1 text-sm font-bold text-black/70"
+        aria-label={locale === "de" ? "Sprache" : "Language"}
+      >
+        <a
+          href={hrefDe}
+          class={`rounded px-2 py-1 no-underline ${locale === "de" ? "text-[#F5B619]" : "hover:text-black"}`}
+          aria-current={locale === "de" ? "page" : undefined}
+        >
+          DE
+        </a>
+        <span aria-hidden="true">|</span>
+        <a
+          href={hrefEn}
+          class={`rounded px-2 py-1 no-underline ${locale === "en" ? "text-[#F5B619]" : "hover:text-black"}`}
+          aria-current={locale === "en" ? "page" : undefined}
+        >
+          EN
+        </a>
+      </span>
     </nav>
   </div>
 </header>

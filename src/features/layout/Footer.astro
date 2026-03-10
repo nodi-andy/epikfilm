@@ -1,7 +1,13 @@
 ---
 import { projectName } from "@core/config";
-import { legalNav } from "@core/nav";
+import { t, type Locale } from "@core/i18n";
+import { legalNavKeys, pathForLocale } from "@core/nav";
 
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "de" } = Astro.props;
 const currentYear = new Date().getFullYear();
 ---
 
@@ -15,13 +21,13 @@ const currentYear = new Date().getFullYear();
     </p>
     <ul class="flex gap-6 text-sm">
       {
-        legalNav.map((item) => (
+        legalNavKeys.map((item) => (
           <li>
             <a
-              href={item.href}
+              href={pathForLocale(item.path, locale)}
               class="text-white/90 no-underline hover:text-white"
             >
-              {item.label}
+              {t(item.key, locale)}
             </a>
           </li>
         ))
