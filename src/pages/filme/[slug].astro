@@ -35,6 +35,13 @@ if (!film) {
           height={film.imageHeight}
           class="w-full object-cover"
         />
+        {
+          film.imageCreditDe && (
+            <p class="mt-2 text-sm text-black/60">
+              Bildquelle: {film.imageCreditDe}
+            </p>
+          )
+        }
       </div>
       <h1 class="text-3xl font-bold text-black">
         {film.title}{film.status ? ` (${film.status})` : ""}

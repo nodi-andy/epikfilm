@@ -35,6 +35,13 @@ if (!film) {
           height={film.imageHeight}
           class="w-full object-cover"
         />
+        {
+          (film.imageCreditEn ?? film.imageCreditDe) && (
+            <p class="mt-2 text-sm text-black/60">
+              Image source: {film.imageCreditEn ?? film.imageCreditDe}
+            </p>
+          )
+        }
       </div>
       <h1 class="text-3xl font-bold text-black">
         {
