@@ -1,9 +1,11 @@
 ---
 import { Image } from "astro:assets";
 import Layout from "../../../features/layout/Layout.astro";
-import { films } from "../../../features/filme/films";
+import { getFilms } from "../../../content";
 import { t } from "@core/i18n";
 import { pathForLocale } from "@core/nav";
+
+const films = getFilms();
 ---
 
 <Layout

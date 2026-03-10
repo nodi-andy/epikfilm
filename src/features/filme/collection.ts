@@ -1,6 +1,6 @@
 /**
- * Film projects – single source for list and detail pages.
- * Images are imported from ./images/ for use with Astro Image.
+ * Films collection – programmatic collection for Astro content layer.
+ * Single source of film data; images from ./images/.
  */
 import type { ImageMetadata } from "astro";
 
@@ -18,19 +18,13 @@ export interface Film {
   slug: string;
   title: string;
   titleEn?: string;
-  /** Short blurb for list (DE). */
   shortDescription: string;
-  /** Short blurb for list (EN). */
   shortDescriptionEn?: string;
-  /** Full description for detail page (DE). */
   description: string;
-  /** Full description for detail page (EN). */
   descriptionEn?: string;
   status?: string;
   statusEn?: string;
-  /** Funding, co-production, credits (DE). Shown on detail page. */
   detailsDe?: string;
-  /** Funding, co-production, credits (EN). Shown on detail page. */
   detailsEn?: string;
   /** Image source/copyright for detail page (DE), e.g. "Shotdeck". */
   imageCreditDe?: string;
@@ -41,7 +35,7 @@ export interface Film {
   imageHeight: number;
 }
 
-export const films: Film[] = [
+const films: Film[] = [
   {
     slug: "morgen-war-krieg",
     title: "Morgen war Krieg",
@@ -74,8 +68,6 @@ export const films: Film[] = [
       "Februar 1992. Die afghanische Hauptstadt Kabul steht kurz davor, sich für immer zu verändern. Im Hinterland kämpfen islamistische Warlords und Mudschaheddin um die Macht und rücken immer weiter Richtung Kabul vor. Inmitten dieser von großer Unsicherheit geprägten Atmosphäre begibt sich der Postbote Amir, tagein, tagaus mit seinem Fahrrad auf seine gewohnte Route, um den Menschen in Kabul ihre Post zu bringen.",
     shortDescriptionEn:
       "February 1992. Afghanistan's captital Kabul is about to change forever. Islamist warlords and mujaheddin are fighting for power in the hinterlands and are moving in on Kabul. In this atmosphere of great uncertainty the postman Amir goes about the city delivering letters on his daily route.",
-    imageCreditDe: "Shotdeck",
-    imageCreditEn: "Shotdeck",
     description:
       "Das Leben des gutherzigen und pflichtbewussten Amir ist, wie das Leben so vieler Afghaninnen und Afghanen, von einer großen Leere geprägt: Sein Sohn Dilshad wurde im Teenageralter bei einem Raketenangriff getötet und die Familie bricht nach dieser Tragödie auseinander. Amirs Frau Nazira zieht sich in eine stille Welt zurück, in der sie die Realität kaum noch an sich herankommen lässt. Seine Tochter Fauzia kann den Haushalt gerade so am Laufen halten und sein zweiter Sohn, Farhad, macht Amir nur Ärger, da er nicht aufhören will, mit der Tochter des Nachbarn zu flirten. Seine Arbeit als Postbote ist das Einzige, was Amir ein wenig Frieden schenkt und ein Stück Normalität zurückgibt. Auf seiner täglichen Route durch Kabul trifft Amir auf die verschiedensten Menschen und überbringt ihnen Neuigkeiten von ihren Verwandten und Freunden im Ausland. Sein Besuch ist für sie ein Lichtblick, eine kleine Flucht aus dem düsteren Alltag, und Amir ist überall ein gern gesehener Gast. Beim Postamt werden die Briefe aus dem Ausland von Silay geöffnet, gelesen und kontrolliert, die von der Regierung hierfür bewusst eingesetzt wird. Als sein Sohn Farhad in Schwierigkeiten gerät, ist Amir gezwungen, Silay um Hilfe zu bitten. Inmitten der Eroberung Kabuls durch die Mudschaheddin, wodurch seine Route mittlerweile einem Minenfeld ähnelt, muss Amir sich zwischen seinem Gewissen und der brutalen Welt, in der er lebt, entscheiden.",
     descriptionEn:
@@ -84,6 +76,8 @@ export const films: Film[] = [
       "In Koproduktion mit dem ZDF\nBuch: Asad Hussain\nRegie: Siddiq Barmak",
     detailsEn:
       "Co-production with ZDF\nScript: Asad Hussain\nDirector: Siddiq Barmak",
+    imageCreditDe: "Shotdeck",
+    imageCreditEn: "Shotdeck",
     image: imgThePostman,
     imageWidth: 1024,
     imageHeight: 614,
@@ -119,8 +113,6 @@ export const films: Film[] = [
       "Das Leben der Kinderbuchautorin Melda wird durch einen erschütternden Vorfall auf den Kopf gestellt. Doch anstatt den Boden unter den Füßen zu verlieren, kämpft sie für ihre Freiheit und Selbstbestimmung, wodurch die Ehe zu ihrem Mann Adnan erste, tiefe Brüche erfährt.",
     shortDescriptionEn:
       "The life of children's book author Melda is turned upside down by a shocking incident. But instead of losing her footing, she fights for her freedom and self-determination, causing her marriage to her husband Adnan to experience its first deep cracks.",
-    imageCreditDe: "Shotdeck",
-    imageCreditEn: "Shotdeck",
     description:
       "Das Leben der Kinderbuchautorin Melda wird durch einen erschütternden Vorfall auf den Kopf gestellt. Doch anstatt den Boden unter den Füßen zu verlieren, kämpft sie für ihre Freiheit und Selbstbestimmung, wodurch die Ehe zu ihrem Mann Adnan erste, tiefe Brüche erfährt.",
     descriptionEn:
@@ -129,6 +121,8 @@ export const films: Film[] = [
       "Drehbuch gefördert durch die Film- und Medienstiftung NRW\nBuch und Regie: Süheyla Schwenk",
     detailsEn:
       "The script is supported by the Film und Medienstiftung NRW\nScript & director: Süheyla Schwenk",
+    imageCreditDe: "Shotdeck",
+    imageCreditEn: "Shotdeck",
     image: imgZeitDerDrachen,
     imageWidth: 1024,
     imageHeight: 615,
@@ -164,7 +158,7 @@ export const films: Film[] = [
     shortDescription:
       "1999. Die \u201EVandals\u201C, fünf unzertrennliche Freunde, wollen zur letzten großen Party des Jahrtausends im einzigen Club ihrer Kleinstadt. Sie wissen nicht, dass es ihre letzte Nacht sein wird…",
     shortDescriptionEn:
-      "1999. Die \u201EVandals\u201C, fünf unzertrennliche Freunde, wollen zur letzten großen Party des Jahrtausends im einzigen Club ihrer Kleinstadt. Sie wissen nicht, dass es ihre letzte Nacht sein wird…",
+      '1999. The "Vandals", five inseparable friends, want to go to the last big party of the millennium at the only club in their small town. They don\'t know it will be their last night…',
     description:
       "1999. Die \u201EVandals\u201C, fünf unzertrennliche Freunde, wollen zur letzten großen Party des Jahrtausends im einzigen Club ihrer Kleinstadt. Sie wissen nicht, dass es ihre letzte Nacht sein wird…",
     descriptionEn:
@@ -209,8 +203,6 @@ export const films: Film[] = [
       "Der Teufel hat ein Problem. Sein Sohn Luzifer junior, von allen Luzie genannt, ist viel zu lieb, um später einmal die Leitung der Hölle zu übernehmen. Eine Lösung muss her und die ist schnell gefunden: Luzie wird auf ein Menschen-Internat auf der Erde geschickt. Denn wo könnte man das Bösesein besser lernen als \u201Eoben\u201C bei den Menschen?",
     shortDescriptionEn:
       'The devil has a problem. His son Lucifer junior, known to everyone as Luzie, is far too sweet to take over the management of hell one day. A solution has to be found and it is found quickly: Luzie is sent to a human boarding school on Earth. After all, where better to learn how to be evil than "up there" with the humans?',
-    imageCreditDe: "Shotdeck",
-    imageCreditEn: "Shotdeck",
     description:
       "Der Teufel hat ein Problem. Sein Sohn Luzifer junior, von allen Luzie genannt, ist viel zu lieb, um später einmal die Leitung der Hölle zu übernehmen. Eine Lösung muss her und die ist schnell gefunden: Luzie wird auf ein Menschen-Internat auf der Erde geschickt. Denn wo könnte man das Bösesein besser lernen als \u201Eoben\u201C bei den Menschen?",
     descriptionEn:
@@ -219,6 +211,8 @@ export const films: Film[] = [
       "Treatment gefördert von der FFA\nBasierend auf der Buchreihe von Jochen Till\nBuch & Regie: Hüseyin Tabak",
     detailsEn:
       "Treatment funded by the FFA\nBased on the book series by Jochen Till\nScript & director: Hüseyin Tabak",
+    imageCreditDe: "Shotdeck",
+    imageCreditEn: "Shotdeck",
     image: imgLuziferJunior,
     imageWidth: 1024,
     imageHeight: 615,
@@ -244,6 +238,10 @@ export const films: Film[] = [
     imageHeight: 375,
   },
 ];
+
+export function getFilms(): Film[] {
+  return films;
+}
 
 export function getFilmBySlug(slug: string): Film | undefined {
   return films.find((f) => f.slug === slug);
