@@ -4,98 +4,71 @@ role: "Dramaturg, Produzentischer Berater\nBereich Kinofilm"
 email: office@epikfilm.com
 bio: |
   Alexander Bohr ist Autor, Regisseur und Produzent und hat Publizistik, Kunstgeschichte, Philosophie und Amerikanistik an der Johannes-Gutenberg-Universität Mainz studiert. 1984 begann er seine Tätigkeit als Redakteur in der Redaktion Spielfilm des ZDF. Als Autor und Regisseur war er an Festivalberichten, Reportagen, Magazinbeiträgen und Dokumentationen, überwiegend zu Filmthemen, beteiligt. Von 1996 an war er über die ZDF Redaktion als Koproduzent für zahlreiche Spielfilme tätig, viele davon preisgekrönt. Bis zu seinem Ausscheiden aus dem ZDF 2021 war er Leiter der Filmredaktion ARTE.
-filmography: |
-  Filmografie (Auswahl)
-  Kinofilme als Associate Producer bzw. Koproduzent
-  ----
-  2022
-  «Triangle of Sadness»
-  ----
-  2018
-  «Nanouk»
-  ----
-  2017
-  «Jupiter's Moon»
-  ----
-  2017
-  «Eine fantastische Frau»
-  ----
-  2017
-  «The Square»
-  ----
-  2015
-  «Mustang»
-  ----
-  2014
-  «Force Majeure»
-  ----
-  2012
-  «Im Nebel»
-  ----
-  2011
-  «Tabu»
-  ----
-  2010
-  «Bal – Honig»
-  ----
-  2008
-  «Cristóvão Colombo – O Enigma»
-  ----
-  2006
-  «Als der Wind den Sand berührte»
-  ----
-  2003
-  «Schussangst»
-  ----
-  2001
-  «The Diaries of Vaslav Nijinsky»
-  ----
-  2000
-  «Angels of the Universe»
-  ----
-  1998
-  «Aprile»
-  ----
-  1996
-  «Breaking the Waves»
-  ----
-  Dokumentationen als Autor und Regisseur
-  ----
-  2007
-  «Nicht so wahnsinnig lustig»
-  ----
-  2003
-  «Der Weg nach Murnau»
-  ----
-  2002
-  «Jenseits der Ufa»
-  ----
-  1999
-  «Der Blick des Wikingers»
-  ----
-  1996
-  «Ein Fremder in der Welt»
-  ----
-  1995
-  «Auf der Suche nach Korea»
-  ----
-  1994
-  «Atom-Strukturen»
-  ----
-  1994
-  «Willi Münzenberg oder Die Kunst der Propaganda»
-  ----
-  1993
-  «Genaue Stille»
-  ----
-  1993
-  «Kaurismäki & Kaurismäki»
-  ----
-  1990
-  «Fremde im eigenen Land»
-  ----
-  1986
-  «Das phantastische Universum des H.R. Giger»
+filmography:
+  - type: header
+    text: "Filmografie (Auswahl)"
+  - type: header
+    text: "Kinofilme als Associate Producer bzw. Koproduzent"
+  - year: "2022"
+    title: "«Triangle of Sadness»"
+  - year: "2018"
+    title: "«Nanouk»"
+  - year: "2017"
+    title: "«Jupiter's Moon»"
+  - year: "2017"
+    title: "«Eine fantastische Frau»"
+  - year: "2017"
+    title: "«The Square»"
+  - year: "2015"
+    title: "«Mustang»"
+  - year: "2014"
+    title: "«Force Majeure»"
+  - year: "2012"
+    title: "«Im Nebel»"
+  - year: "2011"
+    title: "«Tabu»"
+  - year: "2010"
+    title: "«Bal – Honig»"
+  - year: "2008"
+    title: "«Cristóvão Colombo – O Enigma»"
+  - year: "2006"
+    title: "«Als der Wind den Sand berührte»"
+  - year: "2003"
+    title: "«Schussangst»"
+  - year: "2001"
+    title: "«The Diaries of Vaslav Nijinsky»"
+  - year: "2000"
+    title: "«Angels of the Universe»"
+  - year: "1998"
+    title: "«Aprile»"
+  - year: "1996"
+    title: "«Breaking the Waves»"
+  - type: header
+    text: "Dokumentationen als Autor und Regisseur"
+  - year: "2007"
+    title: "«Nicht so wahnsinnig lustig»"
+  - year: "2003"
+    title: "«Der Weg nach Murnau»"
+  - year: "2002"
+    title: "«Jenseits der Ufa»"
+  - year: "1999"
+    title: "«Der Blick des Wikingers»"
+  - year: "1996"
+    title: "«Ein Fremder in der Welt»"
+  - year: "1995"
+    title: "«Auf der Suche nach Korea»"
+  - year: "1994"
+    title: "«Atom-Strukturen»"
+  - year: "1994"
+    title: "«Willi Münzenberg oder Die Kunst der Propaganda»"
+  - year: "1993"
+    title: "«Genaue Stille»"
+  - year: "1993"
+    title: "«Kaurismäki & Kaurismäki»"
+  - year: "1990"
+    title: "«Fremde im eigenen Land»"
+  - year: "1986"
+    title: "«Das phantastische Universum des H.R. Giger»"
 imageWidth: 1024
 imageHeight: 1024
 ---

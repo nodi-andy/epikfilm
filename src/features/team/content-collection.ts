@@ -5,13 +5,21 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 
+const filmographyEntrySchema = z.union([
+  z.object({ type: z.literal("header"), text: z.string() }),
+  z.object({
+    year: z.string(),
+    title: z.string(),
+    details: z.string().optional(),
+  }),
+]);
+
 const teamSchema = z.object({
   name: z.string(),
   role: z.string(),
   email: z.string().optional(),
   bio: z.string().optional(),
-  /** Newline-separated blocks; each block "year\\ntitle\\ndetails" or "---" between entries. */
-  filmography: z.string().optional(),
+  filmography: z.array(filmographyEntrySchema).optional(),
   imageWidth: z.number(),
   imageHeight: z.number(),
 });
