@@ -3,9 +3,7 @@ import { getCollection } from "astro:content";
 import Layout from "../features/layout/Layout.astro";
 
 const newsEntries = await getCollection("news");
-const news = newsEntries.sort(
-  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
-);
+const news = newsEntries.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 ---
 
 <Layout

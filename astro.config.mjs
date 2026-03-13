@@ -1,13 +1,19 @@
-import { defineConfig } from "astro/config";
 import cloudflare from "@astrojs/cloudflare";
-import tailwindcss from "@tailwindcss/vite";
-import sitemap from "@astrojs/sitemap";
 import preact from "@astrojs/preact";
-import { siteUrl } from "./src/core/config";
+import sitemap from "@astrojs/sitemap";
+import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from "astro/config";
+
+const SITE_URL = process.env.SITE_URL;
+if (!SITE_URL) {
+  throw new Error(
+    "Missing required env: SITE_URL must be set at build time (e.g. from .env or deploy script)",
+  );
+}
 
 // https://astro.build/config
 export default defineConfig({
-  site: siteUrl,
+  site: SITE_URL,
   output: "server",
   adapter: cloudflare({
     imageService: "passthrough",
@@ -16,7 +22,7 @@ export default defineConfig({
     plugins: [tailwindcss()],
     server: {
       host: true,
-      allowedHosts: [".trycloudflare.com", "localhost", "127.0.0.1"],
+      allowedHosts: [".asr.lat"],
     },
   },
   integrations: [preact(), sitemap()],

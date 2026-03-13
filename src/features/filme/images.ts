@@ -3,16 +3,15 @@
  * Used by film pages that load film content from the content collection.
  */
 import type { ImageMetadata } from "astro";
-
-import imgMorgenWarKrieg from "./images/morgen-war-krieg.jpeg";
-import imgThePostman from "./images/the-postman.jpg";
-import imgHydra from "./images/hydra.png";
-import imgZeitDerDrachen from "./images/zeit-der-drachen.jpg";
-import imgSchwarzeRose from "./images/schwarze-rose.png";
-import imgVandals from "./images/vandals.jpeg";
 import imgGanzUnten from "./images/ganz-unten.png";
+import imgHydra from "./images/hydra.png";
 import imgLuziferJunior from "./images/luzifer-junior.jpeg";
+import imgMorgenWarKrieg from "./images/morgen-war-krieg.jpeg";
 import imgRoterWein from "./images/roter-wein.png";
+import imgSchwarzeRose from "./images/schwarze-rose.png";
+import imgThePostman from "./images/the-postman.jpg";
+import imgVandals from "./images/vandals.jpeg";
+import imgZeitDerDrachen from "./images/zeit-der-drachen.jpg";
 
 const FILM_IMAGES: Record<string, ImageMetadata> = {
   "morgen-war-krieg": imgMorgenWarKrieg,

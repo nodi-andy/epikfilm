@@ -7,10 +7,7 @@ import en from "./translations/en.json";
 
 export type Locale = "de" | "en";
 
-const dictionaries: Record<
-  Locale,
-  Record<string, string | Record<string, string>>
-> = {
+const dictionaries: Record<Locale, Record<string, string | Record<string, string>>> = {
   de: de as Record<string, string | Record<string, string>>,
   en: en as Record<string, string | Record<string, string>>,
 };

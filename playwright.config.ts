@@ -8,7 +8,10 @@ export default defineConfig({
   workers: 1,
   reporter: "html",
   use: {
-    baseURL: "http://localhost:4445",
+    baseURL:
+      process.env.BASE_URL ??
+      process.env.SITE_URL ??
+      (process.env.PORT ? `http://localhost:${process.env.PORT}` : "http://localhost:4445"),
     trace: "on-first-retry",
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],

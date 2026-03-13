@@ -9,4 +9,5 @@ dist/
 playwright-report/
 test-results/
 
+worker-configuration.d.ts
 .wrangler/
