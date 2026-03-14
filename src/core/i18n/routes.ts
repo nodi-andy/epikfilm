@@ -11,7 +11,7 @@ export const routes: Record<Locale, Record<string, string>> = {
     news: "news",
     team: "team",
     "production-service": "production-service",
-    uber_uns: "uber_uns",
+    uber_uns: "ueber-uns",
     kontakt: "kontakt",
     impressum: "impressum",
     datenschutzerklaerung: "datenschutzerklaerung",
@@ -21,7 +21,7 @@ export const routes: Record<Locale, Record<string, string>> = {
     news: "news",
     team: "team",
     "production-service": "production-service",
-    uber_uns: "uber_uns",
+    uber_uns: "about-us",
     kontakt: "kontakt",
     impressum: "imprint",
     datenschutzerklaerung: "privacy",
@@ -31,10 +31,7 @@ export const routes: Record<Locale, Record<string, string>> = {
 /**
  * Returns the translated path segment for a canonical route key in the given locale.
  */
-export function getTranslatedSegment(
-  canonicalRoute: string,
-  locale: Locale
-): string {
+export function getTranslatedSegment(canonicalRoute: string, locale: Locale): string {
   return routes[locale][canonicalRoute] ?? canonicalRoute;
 }
 
@@ -65,10 +62,7 @@ export function useTranslatedPath(locale: Locale): (path: string) => string {
  * Reverse lookup: given a URL path segment (e.g. "filme" or "films"), return the canonical route key.
  * Used by the language switcher to build the same page in the other locale.
  */
-export function getCanonicalRouteFromSegment(
-  segment: string,
-  locale: Locale
-): string | undefined {
+export function getCanonicalRouteFromSegment(segment: string, locale: Locale): string | undefined {
   const map = routes[locale];
   for (const [canonical, translated] of Object.entries(map)) {
     if (translated === segment) return canonical;
@@ -107,8 +101,7 @@ export function toCanonicalPath(path: string, locale: Locale): string {
   const segments = trimmed.slice(1).split("/");
   const firstSegment = segments[0];
   if (!firstSegment) return p;
-  const canonicalFirst =
-    getCanonicalRouteFromSegment(firstSegment, locale) ?? firstSegment;
+  const canonicalFirst = getCanonicalRouteFromSegment(firstSegment, locale) ?? firstSegment;
   const rest = segments.slice(1);
   return canonicalFirst ? `/${canonicalFirst}${rest.length ? "/" + rest.join("/") : ""}` : p;
 }

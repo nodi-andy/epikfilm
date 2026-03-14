@@ -1,33 +1,168 @@
 ---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import { t } from "@core/i18n";
+import ImageGallery from "@core/ImageGallery/ImageGallery.astro";
 import Layout from "../features/layout/Layout.astro";
+import {
+  productionServiceGalleryImages,
+  productionServiceHeroImages,
+  productionServiceImages,
+} from "../features/production-service/images";
+
+const locale = "de" as const;
+
+const heroGalleryItems = productionServiceHeroImages.map((item) => ({
+  src: productionServiceImages[item.key],
+  captionDe: item.captionDe,
+  captionEn: item.captionEn,
+  width: item.width,
+  height: item.height,
+}));
+const galleryItems = productionServiceGalleryImages.map((item) => ({
+  src: productionServiceImages[item.key],
+  captionDe: item.captionDe,
+  captionEn: item.captionEn,
+  width: item.width,
+  height: item.height,
+}));
+const serviceKeys = [
+  { title: "productionService.service1Title", body: "productionService.service1Body" },
+  { title: "productionService.service2Title", body: "productionService.service2Body" },
+  { title: "productionService.service3Title", body: "productionService.service3Body" },
+  { title: "productionService.service4Title", body: "productionService.service4Body" },
+] as const;
+
+const rawProjects = await getCollection("concludedProjects");
+const concludedProjects = [...rawProjects].sort(
+  (a, b) => (a.data.order ?? 999) - (b.data.order ?? 999),
+);
 ---
 
 <Layout
-  title="Service Produktion – Epik Filmproduktion"
-  locale="de"
+  title={`${t("ui.productionServiceTitle", locale)} – Epik Filmproduktion`}
+  locale={locale}
   pathWithoutLocale="/production-service"
 >
-  <article class="container mx-auto max-w-3xl px-4 py-16">
-    <h1 class="mb-8 text-3xl font-bold text-black">Service Produktion</h1>
+  <article class="container mx-auto max-w-6xl px-4 py-16">
+    <h1 class="mb-2 text-3xl font-bold text-black">
+      {t("ui.productionServiceTitle", locale)}
+    </h1>
+    <p class="mb-8 text-lg text-black/90">
+      {t("ui.productionServiceSubtitle", locale)}
+    </p>
     <div class="prose prose-lg max-w-none text-black">
-      <p>
-        Unsere Arbeit umfasst auch Produktion Services für internationale
-        Filmprojekte in der Kurdischen Region des Nordiraks und in der Türkei.
-        Wir begleiten Produktionen umfassend vor Ort – mit einem mehrsprachigen,
-        hoch erfahrenen Filmteam und enger Zusammenarbeit mit lokalen
-        Regierungsstellen, Sicherheitsfirmen, Verleihern sowie einem
-        umfangreichen Fundus für Requisiten, Kostüme und technisches Equipment.
-        Dank unserer regionalen Verankerung und jahrelangen Partnerschaften
-        ermöglichen wir effiziente, sichere und kreativ anspruchsvolle
-        Umsetzungen in komplexen Produktionsumfeldern.
-      </p>
-      <p>
-        Kontakt: <a
-          href="mailto:office@epikfilm.com"
-          class="text-[#F5B619] underline hover:no-underline"
-          >office@epikfilm.com</a
-        >
-      </p>
+      <p>{t("productionService.intro", locale)}</p>
     </div>
+
+    <!-- Hero: 3 photos without captions, small, side by side -->
+    <div class="mt-12 grid grid-cols-3 gap-3">
+      {
+        productionServiceHeroImages.map((item, index) => {
+          const src = productionServiceImages[item.key];
+          return (
+            <button
+              type="button"
+              class="cursor-pointer rounded-lg focus:outline-none focus:ring-2 focus:ring-[#F5B619] focus:ring-offset-2"
+              data-open-gallery="hero"
+              data-open-index={index}
+            >
+              <Image
+                src={src}
+                alt={t("ui.productionServiceTitle", locale)}
+                class="h-40 w-full rounded-lg object-cover sm:h-48"
+                width={item.width}
+                height={item.height}
+              />
+            </button>
+          );
+        })
+      }
+    </div>
+
+    <!-- Two columns on lg: left = Our services + gallery photos; right = Concluded projects. Mobile: stacked in same order. -->
+    <div class="mt-12 flex flex-col gap-12 lg:grid lg:grid-cols-2 lg:gap-12">
+      <div>
+        <h2 class="mb-6 text-2xl font-bold text-black">
+          {t("ui.ourServicesTitle", locale)}
+        </h2>
+        <ul class="space-y-6 text-black">
+          {
+            serviceKeys.map((item) => (
+              <li>
+                <h3 class="font-bold">{t(item.title, locale)}</h3>
+                <p class="mt-1 text-black/90">{t(item.body, locale)}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="mt-10 grid gap-6 sm:grid-cols-2">
+          {
+            productionServiceGalleryImages.map((item, index) => {
+              const src = productionServiceImages[item.key];
+              const alt =
+                item.captionDe || t("ui.productionServiceTitle", locale);
+              return (
+                <figure>
+                  <button
+                    type="button"
+                    class="w-full cursor-pointer rounded-lg focus:outline-none focus:ring-2 focus:ring-[#F5B619] focus:ring-offset-2"
+                    data-open-gallery="gallery"
+                    data-open-index={index}
+                  >
+                    <Image
+                      src={src}
+                      alt={alt}
+                      class="w-full rounded-lg object-cover"
+                      width={item.width}
+                      height={item.height}
+                    />
+                  </button>
+                  {item.captionDe ? (
+                    <figcaption class="mt-2 text-sm text-black/70">
+                      {item.captionDe}
+                    </figcaption>
+                  ) : null}
+                </figure>
+              );
+            })
+          }
+        </div>
+      </div>
+      <div>
+        <h2 class="mb-6 text-2xl font-bold text-black">
+          {t("ui.concludedProjectsTitle", locale)}
+        </h2>
+        <ul class="space-y-4 text-black/90">
+          {
+            concludedProjects.map((entry) => {
+              const d = entry.data;
+              return (
+                <li class="border-b border-black/10 pb-4 last:border-0">
+                  <span class="font-bold">{d.titleDe}</span>
+                  {" "}⎜ {d.year}
+                  {d.length ? ` ⎜ ${d.length}` : ""}
+                  {" "}⎜ {d.countryDe}
+                  {" "}⎜ {t("ui.concludedProjectDirector", locale)}: {d.director}
+                  {" "}⎜ {t("ui.concludedProjectProduction", locale)}: {d.production}
+                  {" "}⎜ {t("ui.concludedProjectPremiere", locale)}: {d.premiereDe}
+                </li>
+              );
+            })
+          }
+        </ul>
+      </div>
+    </div>
+
+    <p class="mt-10 text-black">
+      {t("ui.productionServiceContact", locale)}: <a
+        href="mailto:office@epikfilm.com"
+        class="text-[#F5B619] underline hover:no-underline"
+        >office@epikfilm.com</a
+      >
+    </p>
   </article>
+
+  <ImageGallery id="hero" items={heroGalleryItems} locale={locale} />
+  <ImageGallery id="gallery" items={galleryItems} locale={locale} />
 </Layout>

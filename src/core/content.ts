@@ -13,7 +13,7 @@ type CollectionName = "films" | "news" | "team";
 export async function getLocalizedEntry<K extends CollectionName>(
   collection: K,
   lang: Locale,
-  slug: string
+  slug: string,
 ) {
   const id = `${lang}/${slug}`;
   return getEntry(collection, id);
@@ -25,7 +25,7 @@ export async function getLocalizedEntry<K extends CollectionName>(
  */
 export async function getLocalizedCollection<K extends CollectionName>(
   collection: K,
-  lang: Locale
+  lang: Locale,
 ) {
   const all = await getCollection(collection);
   const prefix = `${lang}/`;

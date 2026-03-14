@@ -1,8 +1,7 @@
 ---
 export const prerender = false;
-import { Image } from "astro:assets";
+
 import Header from "../../features/layout/Header.astro";
-import { logo, logoHeight, logoWidth } from "../../features/layout/images";
 import Layout from "../../features/layout/Layout.astro";
 ---
 
@@ -14,17 +13,6 @@ import Layout from "../../features/layout/Layout.astro";
   pathWithoutLocale="/"
 >
   <div class="flex min-h-screen flex-col items-center justify-center bg-white">
-    <Header locale="en" pathWithoutLocale="/" />
-    <div class="flex flex-1 flex-col items-center justify-center px-4">
-      <a href="/en" class="mb-8 block" aria-hidden="true" tabindex="-1">
-        <Image
-          src={logo}
-          alt="Epik Filmproduktion"
-          class="h-auto w-48 md:w-56"
-          width={logoWidth}
-          height={logoHeight}
-        />
-      </a>
-    </div>
+    <Header locale="en" pathWithoutLocale="/" centered />
   </div>
 </Layout>

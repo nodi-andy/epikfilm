@@ -21,6 +21,24 @@
     "newsTitle": "News",
     "contactTitle": "Kontakt",
     "aboutTitle": "Über uns",
-    "productionServiceTitle": "Service Produktion"
+    "productionServiceTitle": "Service Produktion",
+    "productionServiceSubtitle": "Service Produktion in KRG – Kurdish Regional Government (Nord-Irak) und der Türkei",
+    "ourServicesTitle": "Unsere Leistungen",
+    "concludedProjectsTitle": "Abgeschlossene Projekte (Auswahl)",
+    "productionServiceContact": "Kontakt",
+    "concludedProjectDirector": "Regie",
+    "concludedProjectProduction": "Produktion",
+    "concludedProjectPremiere": "Weltpremiere"
+  },
+  "productionService": {
+    "intro": "Unsere Arbeit umfasst auch Produktion Services für internationale Filmprojekte in der Kurdischen Region des Nordiraks und in der Türkei. Wir begleiten Produktionen umfassend vor Ort – mit einem mehrsprachigen, hoch erfahrenen Filmteam und enger Zusammenarbeit mit lokalen Regierungsstellen, Sicherheitsfirmen, Verleihern sowie einem umfangreichen Fundus für Requisiten, Kostüme und technisches Equipment. Dank unserer regionalen Verankerung und jahrelangen Partnerschaften ermöglichen wir effiziente, sichere und kreativ anspruchsvolle Umsetzungen in komplexen Produktionsumfeldern.",
+    "service1Title": "Location Scouting & Drehgenehmigungen",
+    "service1Body": "Zugang zu einzigartigen urbanen und ländlichen Motiven, historischen Schauplätzen und zeitgenössischen Settings. Wir übernehmen die gesamte Abwicklung von Drehgenehmigungen und behördlichen Abstimmungen.",
+    "service2Title": "Produktion & Line Production",
+    "service2Body": "Organisation und Durchführung von Drehs jeder Größe: Budgetierung, Zeitpläne, Crews, Technik, Logistik und Postproduktion in enger Abstimmung mit Regie und Produktion.",
+    "service3Title": "Lokale Crews & Casting",
+    "service3Body": "Zusammenstellung erfahrener lokaler Teams (Kamera, Ton, Licht, Ausstattung) sowie Casting von Schauspieler*innen aus der Region.",
+    "service4Title": "Übersetzung & kulturelle Beratung",
+    "service4Body": "Mehrsprachige Betreuung (u. a. Kurdisch, Arabisch, Türkisch, Englisch, Deutsch) sowie kulturelle Sensibilisierung für Teams und Stoffe."
   }
 }

@@ -1,5 +1,5 @@
-import { env } from "cloudflare:workers";
 import { defineMiddleware } from "astro:middleware";
+import { env } from "cloudflare:workers";
 
 /**
  * Preview gate: when the worker has ASTRAL_PREVIEW binding (preview deployments only),

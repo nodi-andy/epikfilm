@@ -2,9 +2,10 @@
  * Films collection – one file per locale per film under content/{lang}/{slug}.md.
  * Entry id format: de/ganz-unten, en/ganz-unten. Images via getFilmImage(slug) from ./images.ts.
  */
-import { z } from "astro/zod";
+
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
+import { z } from "astro/zod";
 
 const filmSchema = z.object({
   title: z.string(),

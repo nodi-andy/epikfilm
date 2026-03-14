@@ -32,7 +32,7 @@ const slugMaps: Record<SlugTranslatedCollection, SlugMap> = {
 export function getUrlSlugForEntry(
   collection: SlugTranslatedCollection,
   locale: Locale,
-  canonicalSlug: string
+  canonicalSlug: string,
 ): string {
   const map = slugMaps[collection]?.[locale];
   return map?.[canonicalSlug] ?? canonicalSlug;
@@ -45,7 +45,7 @@ export function getUrlSlugForEntry(
 export function getCanonicalSlugFromUrl(
   collection: SlugTranslatedCollection,
   locale: Locale,
-  urlSlug: string
+  urlSlug: string,
 ): string {
   const map = slugMaps[collection]?.[locale];
   if (!map) return urlSlug;

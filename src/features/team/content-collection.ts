@@ -2,9 +2,10 @@
  * Team collection – one file per locale per member (de/{slug}.md, en/{slug}.md).
  * Entry id is "de/huseyin-tabak" or "en/huseyin-tabak". Images via getTeamImage(slug).
  */
-import { z } from "astro/zod";
+
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
+import { z } from "astro/zod";
 
 const filmographyEntrySchema = z.union([
   z.object({ type: z.literal("header"), text: z.string() }),

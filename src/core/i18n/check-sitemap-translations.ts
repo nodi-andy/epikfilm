@@ -91,17 +91,16 @@ export async function checkSitemapTranslations(options: {
 
   let pageUrls: string[];
   try {
-    pageUrls = baseUrl
-      ? await fetchSitemapUrls(baseUrl)
-      : await readSitemapFromDist(distPath!);
+    pageUrls = baseUrl ? await fetchSitemapUrls(baseUrl) : await readSitemapFromDist(distPath!);
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
     return { ok: false, missing: [], errors: [msg] };
   }
 
+  // Allow canonical route segments plus redirect-only segments (same locale) so sitemap entries for redirects pass.
   const allowed: Record<Locale, Set<string>> = {
-    de: new Set(Object.values(routes.de)),
-    en: new Set(Object.values(routes.en)),
+    de: new Set([...Object.values(routes.de), "privacy", "terms"]),
+    en: new Set([...Object.values(routes.en), "impressum", "datenschutzerklaerung"]),
   };
   const missing: CheckResult["missing"] = [];
 
