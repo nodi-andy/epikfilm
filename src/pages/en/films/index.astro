@@ -16,7 +16,10 @@ const films = filmEntries
     const image = getFilmImage(slug);
     return { slug, ...entry.data, image };
   })
-  .filter((f): f is typeof f & { image: NonNullable<typeof f.image> } => f.image != null)
+  .filter(
+    (f): f is typeof f & { image: NonNullable<typeof f.image> } =>
+      f.image != null,
+  )
   .sort((a, b) => a.order - b.order);
 ---
 
@@ -31,10 +34,11 @@ const films = filmEntries
     </h1>
     <ul class="space-y-14 md:space-y-20">
       {
-        films.map((film) => (
+        films.map((film, index) => (
           <li class="flex flex-col gap-4 border-b border-black/10 pb-14 last:border-0 md:flex-row md:gap-8 md:pb-20">
             <div class="h-48 shrink-0 overflow-hidden rounded bg-black/5 md:h-56 md:w-72">
               <Image
+                priority={index < 3}
                 src={film.image}
                 alt={film.title}
                 width={film.imageWidth}
@@ -45,7 +49,10 @@ const films = filmEntries
             <div class="min-w-0 flex-1">
               <h2 class="mb-1 text-xl font-bold text-black md:text-2xl">
                 <a
-                  href={pathForLocale(`/films/${getUrlSlugForEntry("films", "en", film.slug)}`, "en")}
+                  href={pathForLocale(
+                    `/films/${getUrlSlugForEntry("films", "en", film.slug)}`,
+                    "en",
+                  )}
                   class="text-black no-underline hover:text-[#F5B619]"
                 >
                   {film.title}
@@ -58,7 +65,10 @@ const films = filmEntries
               </h2>
               <p class="mb-4 text-black/90">{film.shortDescription}</p>
               <a
-                href={pathForLocale(`/films/${getUrlSlugForEntry("films", "en", film.slug)}`, "en")}
+                href={pathForLocale(
+                  `/films/${getUrlSlugForEntry("films", "en", film.slug)}`,
+                  "en",
+                )}
                 class="inline-block font-bold text-[#F5B619] no-underline hover:underline"
               >
                 {t("ui.readMore", "en")}
