@@ -17,6 +17,7 @@ export default defineConfig({
   output: "server",
   adapter: cloudflare({
     imageService: "passthrough",
+    prerenderEnvironment: "node",
   }),
   vite: {
     plugins: [tailwindcss()],
