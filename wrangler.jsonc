@@ -1,7 +1,6 @@
 {
   "compatibility_date": "2026-01-24",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  "main": "dist/_worker.js/index.js",
   "assets": {
     "binding": "ASSETS",
     "directory": "./dist"
