@@ -25,4 +25,5 @@ filmography:
     details: "Kurzdokumentation | Produktionsleiter | Filmuniversität Babelsberg Konrad Wolf"
 imageWidth: 1024
 imageHeight: 1024
+order: 4
 ---

@@ -5,12 +5,10 @@ import { getLocalizedCollection, slugFromEntryId } from "@core/content";
 import { t } from "@core/i18n";
 import { pathForLocale } from "@core/nav";
 import Layout from "../../features/layout/Layout.astro";
-import { getTeamImage, TEAM_SLUG_ORDER } from "../../features/team/members";
+import { getTeamImage } from "../../features/team/members";
 
 const deEntries = await getLocalizedCollection("team", "de");
-const ordered = TEAM_SLUG_ORDER.map((slug) => deEntries.find((e) => slugFromEntryId(e.id) === slug)).filter(
-  Boolean,
-);
+const ordered = deEntries.sort((a, b) => a.data.order - b.data.order);
 ---
 
 <Layout

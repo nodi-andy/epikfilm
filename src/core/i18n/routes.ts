@@ -23,8 +23,8 @@ export const routes: Record<Locale, Record<string, string>> = {
     "production-service": "production-service",
     uber_uns: "uber_uns",
     kontakt: "kontakt",
-    impressum: "impressum",
-    datenschutzerklaerung: "datenschutzerklaerung",
+    impressum: "imprint",
+    datenschutzerklaerung: "privacy",
   },
 };
 

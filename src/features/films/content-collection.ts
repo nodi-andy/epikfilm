@@ -15,6 +15,7 @@ const filmSchema = z.object({
   imageCredit: z.string().optional(),
   imageWidth: z.number(),
   imageHeight: z.number(),
+  order: z.number(),
 });
 
 export const filmsCollection = defineCollection({

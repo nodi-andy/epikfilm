@@ -1,4 +1,4 @@
 ---
-pubDate: 2025-08-01
+pubDate: 2023-12-01
 body: "The FFA is funding the treatment of «Luzifer Junior»"
 ---

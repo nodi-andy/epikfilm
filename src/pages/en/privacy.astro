@@ -1,0 +1,48 @@
+---
+import { t } from "@core/i18n";
+import { pathForLocale } from "@core/nav";
+import Layout from "../../features/layout/Layout.astro";
+---
+
+<Layout
+  title="Privacy – Epik Filmproduktion"
+  locale="en"
+  pathWithoutLocale="/datenschutzerklaerung"
+>
+  <article class="container mx-auto max-w-3xl px-4 py-16">
+    <h1 class="mb-8 text-3xl font-bold text-black">
+      {t("legal.datenschutz", "en")}
+    </h1>
+    <div class="prose prose-lg max-w-none text-black">
+      <p>
+        For the full privacy policy in German, see the <a
+          href={pathForLocale("/datenschutzerklaerung", "de")}
+          class="text-[#F5B619] underline">Datenschutzerklärung</a
+        > page. Below is a summary.
+      </p>
+      <h2 class="mt-8 text-xl font-bold">Data protection</h2>
+      <p>
+        We have prepared this privacy policy in accordance with the EU General
+        Data Protection Regulation (GDPR) to explain what information we
+        collect, how we use data, and what choices you have as a visitor.
+      </p>
+      <h2 class="mt-8 text-xl font-bold">Automatic data storage</h2>
+      <p>
+        When you visit our website, our server automatically stores data such as
+        the URL requested, browser type, date and time in server log files.
+        These are typically retained for two weeks and then deleted.
+      </p>
+      <h2 class="mt-8 text-xl font-bold">Cookies</h2>
+      <p>
+        Our website may use HTTP cookies. You can manage or delete cookies in
+        your browser settings.
+      </p>
+      <h2 class="mt-8 text-xl font-bold">Your rights</h2>
+      <p>
+        Under the GDPR you have rights to access, rectification, erasure,
+        restriction of processing, data portability, and to object. You may
+        lodge a complaint with a supervisory authority.
+      </p>
+    </div>
+  </article>
+</Layout>

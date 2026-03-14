@@ -7,6 +7,8 @@
     "build": "astro build",
     "preview": "wrangler types && astro build && wrangler dev --config dist/server/wrangler.json --port 4445",
     "check": "bunx biome check . --write && astro check && bunx knip",
+    "check:i18n": "bun run src/core/i18n/check-sitemap-translations.ts -- --dist ./dist",
+    "check:i18n:preview": "bun run src/core/i18n/check-sitemap-translations.ts -- --url http://localhost:4445",
     "test": "bun test && bunx playwright test"
   },
   "dependencies": {

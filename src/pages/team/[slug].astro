@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import { getLocalizedEntry } from "@core/content";
+import { getLocalizedCollection, getLocalizedEntry, slugFromEntryId } from "@core/content";
 import { t } from "@core/i18n";
 import { pathForLocale } from "@core/nav";
 import Layout from "../../features/layout/Layout.astro";
@@ -9,8 +9,9 @@ import { getTeamImage } from "../../features/team/members";
 export const prerender = true;
 
 export async function getStaticPaths() {
-  const { TEAM_SLUG_ORDER } = await import("../../features/team/order");
-  return TEAM_SLUG_ORDER.map((slug) => ({ params: { slug } }));
+  const entries = await getLocalizedCollection("team", "de");
+  const sorted = entries.sort((a, b) => a.data.order - b.data.order);
+  return sorted.map((entry) => ({ params: { slug: slugFromEntryId(entry.id) } }));
 }
 
 const { slug } = Astro.params;

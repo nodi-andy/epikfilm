@@ -23,6 +23,7 @@ const teamSchema = z.object({
   filmography: z.array(filmographyEntrySchema).optional(),
   imageWidth: z.number(),
   imageHeight: z.number(),
+  order: z.number(),
 });
 
 export const teamCollection = defineCollection({

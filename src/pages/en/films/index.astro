@@ -15,7 +15,8 @@ const films = filmEntries
     const image = getFilmImage(slug);
     return { slug, ...entry.data, image };
   })
-  .filter((f): f is typeof f & { image: NonNullable<typeof f.image> } => f.image != null);
+  .filter((f): f is typeof f & { image: NonNullable<typeof f.image> } => f.image != null)
+  .sort((a, b) => a.order - b.order);
 ---
 
 <Layout
@@ -47,8 +48,12 @@ const films = filmEntries
                   class="text-black no-underline hover:text-[#F5B619]"
                 >
                   {film.title}
-                  {film.status ? ` (${film.status})` : ""}
                 </a>
+                {film.status && (
+                  <span class="ml-2 text-base font-normal text-black/60 md:ml-3 md:text-lg">
+                    {film.status}
+                  </span>
+                )}
               </h2>
               <p class="mb-4 text-black/90">{film.shortDescription}</p>
               <a

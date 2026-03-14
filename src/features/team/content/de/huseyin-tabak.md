@@ -39,4 +39,5 @@ filmography:
     details: "Kurzfilm | Autor, Regisseur und Produzent | Filmakademie Wien"
 imageWidth: 600
 imageHeight: 600
+order: 1
 ---
