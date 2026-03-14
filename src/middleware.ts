@@ -1,14 +1,19 @@
 import { defineMiddleware } from "astro:middleware";
-import { env } from "cloudflare:workers";
 
 /**
  * Preview gate: when the worker has ASTRAL_PREVIEW binding (preview deployments only),
  * require the X-Astral-Preview header so only the Astral proxy can reach this worker.
  * Production workers and local dev have no binding → no gate.
- * Astro 6 + Cloudflare: use env from cloudflare:workers (no longer context.locals.runtime.env).
+ * Uses dynamic import so Node prerender (prerenderEnvironment: "node") can load this file without resolving cloudflare:workers.
  */
 export const onRequest = defineMiddleware(async (context, next) => {
-  const secret = env.ASTRAL_PREVIEW;
+  let secret: string | undefined;
+  try {
+    const { env } = await import("cloudflare:workers");
+    secret = (env as Env).ASTRAL_PREVIEW;
+  } catch {
+    secret = undefined;
+  }
   if (!secret) return next();
 
   const header = context.request.headers.get("X-Astral-Preview");
