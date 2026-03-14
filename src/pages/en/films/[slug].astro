@@ -1,0 +1,79 @@
+---
+import { Image } from "astro:assets";
+import { getLocalizedCollection, getLocalizedEntry, slugFromEntryId } from "@core/content";
+import { t } from "@core/i18n";
+import { getCanonicalSlugFromUrl, getUrlSlugForEntry } from "@core/i18n/slug-translations";
+import { pathForLocale } from "@core/nav";
+import { getFilmImage } from "../../../features/films/images";
+import Layout from "../../../features/layout/Layout.astro";
+
+export async function getStaticPaths() {
+  const entries = await getLocalizedCollection("films", "en");
+  return entries.map((entry) => {
+    const canonicalSlug = slugFromEntryId(entry.id);
+    const urlSlug = getUrlSlugForEntry("films", "en", canonicalSlug);
+    return { params: { slug: urlSlug } };
+  });
+}
+
+const { slug: urlSlug } = Astro.params;
+const canonicalSlug = getCanonicalSlugFromUrl("films", "en", urlSlug as string);
+const entry = await getLocalizedEntry("films", "en", canonicalSlug);
+if (!entry) {
+  return Astro.redirect("/en/films");
+}
+const image = getFilmImage(canonicalSlug);
+if (!image) {
+  return Astro.redirect("/en/films");
+}
+const film = { slug: urlSlug, ...entry.data, image };
+---
+
+<Layout
+  title={`${film.title} – Epik Filmproduktion`}
+  locale="en"
+  pathWithoutLocale={`/films/${urlSlug}`}
+>
+  <article class="container mx-auto max-w-3xl px-4 py-16">
+    <header class="mb-8">
+      <div class="mb-4 overflow-hidden rounded bg-black/5">
+        <Image
+          src={film.image}
+          alt={film.title}
+          width={film.imageWidth}
+          height={film.imageHeight}
+          class="w-full object-cover"
+        />
+        {
+          film.imageCredit && (
+            <p class="mt-2 text-sm text-black/60">
+              Image source: {film.imageCredit}
+            </p>
+          )
+        }
+      </div>
+      <h1 class="text-3xl font-bold text-black">
+        {film.title}
+        {film.status ? ` (${film.status})` : ""}
+      </h1>
+    </header>
+    <div class="prose prose-lg max-w-none text-black">
+      <p>{film.description}</p>
+      {
+        film.details && (
+          <div class="mt-8 border-t border-black/10 pt-6 text-sm whitespace-pre-line text-black/80">
+            {film.details}
+          </div>
+        )
+      }
+    </div>
+    <p class="mt-8">
+      <a
+        href={pathForLocale("/films", "en")}
+        class="font-bold text-[#F5B619] no-underline hover:underline"
+      >
+        {t("ui.backToProjects", "en")}
+      </a>
+    </p>
+  </article>
+</Layout>

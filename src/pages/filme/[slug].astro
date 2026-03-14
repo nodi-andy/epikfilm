@@ -1,27 +1,27 @@
 ---
 import { Image } from "astro:assets";
-import { getEntry } from "astro:content";
+import { getLocalizedEntry } from "@core/content";
 import { t } from "@core/i18n";
 import { pathForLocale } from "@core/nav";
-import { getFilmImage } from "../../features/filme/images";
+import { getFilmImage } from "../../features/films/images";
 import Layout from "../../features/layout/Layout.astro";
 
 const { slug } = Astro.params;
-const entry = await getEntry("films", slug as string);
+const entry = await getLocalizedEntry("films", "de", slug as string);
 if (!entry) {
   return Astro.redirect("/filme");
 }
-const image = getFilmImage(entry.id);
+const image = getFilmImage(slug as string);
 if (!image) {
   return Astro.redirect("/filme");
 }
-const film = { slug: entry.id, ...entry.data, image };
+const film = { slug, ...entry.data, image };
 ---
 
 <Layout
   title={`${film.title} – Epik Filmproduktion`}
   locale="de"
-  pathWithoutLocale={`/filme/${film.slug}`}
+  pathWithoutLocale={pathForLocale(`/films/${slug}`, "de")}
 >
   <article class="container mx-auto max-w-3xl px-4 py-16">
     <header class="mb-8">
@@ -34,9 +34,9 @@ const film = { slug: entry.id, ...entry.data, image };
           class="w-full object-cover"
         />
         {
-          film.imageCreditDe && (
+          film.imageCredit && (
             <p class="mt-2 text-sm text-black/60">
-              Bildquelle: {film.imageCreditDe}
+              Bildquelle: {film.imageCredit}
             </p>
           )
         }
@@ -48,16 +48,16 @@ const film = { slug: entry.id, ...entry.data, image };
     <div class="prose prose-lg max-w-none text-black">
       <p>{film.description}</p>
       {
-        film.detailsDe && (
+        film.details && (
           <div class="mt-8 border-t border-black/10 pt-6 text-sm whitespace-pre-line text-black/80">
-            {film.detailsDe}
+            {film.details}
           </div>
         )
       }
     </div>
     <p class="mt-8">
       <a
-        href={pathForLocale("/filme", "de")}
+        href={pathForLocale("/films", "de")}
         class="font-bold text-[#F5B619] no-underline hover:underline"
       >
         {t("ui.backToProjects", "de")}

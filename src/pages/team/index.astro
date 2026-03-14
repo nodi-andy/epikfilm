@@ -1,15 +1,14 @@
 ---
 export const prerender = false;
 import { Image } from "astro:assets";
-import { getCollection } from "astro:content";
+import { getLocalizedCollection, slugFromEntryId } from "@core/content";
 import { t } from "@core/i18n";
 import { pathForLocale } from "@core/nav";
 import Layout from "../../features/layout/Layout.astro";
 import { getTeamImage, TEAM_SLUG_ORDER } from "../../features/team/members";
 
-const all = await getCollection("team");
-const deEntries = all.filter((e) => e.id.startsWith("de/"));
-const ordered = TEAM_SLUG_ORDER.map((slug) => deEntries.find((e) => e.id === `de/${slug}`)).filter(
+const deEntries = await getLocalizedCollection("team", "de");
+const ordered = TEAM_SLUG_ORDER.map((slug) => deEntries.find((e) => slugFromEntryId(e.id) === slug)).filter(
   Boolean,
 );
 ---
@@ -27,7 +26,7 @@ const ordered = TEAM_SLUG_ORDER.map((slug) => deEntries.find((e) => e.id === `de
       {
         ordered.map((entry, index) => {
           if (!entry) return null;
-          const slug = entry.id.replace(/^de\//, "");
+          const slug = slugFromEntryId(entry.id);
           const image = getTeamImage(slug);
           const roleLine = entry.data.role ?? "";
           const email = entry.data.email;

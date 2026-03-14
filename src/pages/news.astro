@@ -1,8 +1,8 @@
 ---
-import { getCollection } from "astro:content";
+import { getLocalizedCollection } from "@core/content";
 import Layout from "../features/layout/Layout.astro";
 
-const newsEntries = await getCollection("news");
+const newsEntries = await getLocalizedCollection("news", "de");
 const news = newsEntries.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 ---
 
@@ -31,7 +31,7 @@ const news = newsEntries.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDat
                 day: "numeric",
               })}
             </time>
-            <p class="mt-2 text-black/90">{entry.data.bodyDe}</p>
+            <p class="mt-2 text-black/90">{entry.data.body}</p>
           </li>
         ))
       }

@@ -5,8 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "wrangler types && wrangler pages dev dist --port 4445",
-    "check": "bunx biome check . --write && env SITE_URL=http://localhost:4445 PROJECT_NAME=epik-film astro check && bunx knip",
+    "preview": "wrangler types && astro build && wrangler dev --config dist/server/wrangler.json --port 4445",
+    "check": "bunx biome check . --write && astro check && bunx knip",
     "test": "bun test && bunx playwright test"
   },
   "dependencies": {

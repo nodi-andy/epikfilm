@@ -1,19 +1,19 @@
 ---
 export const prerender = false;
 import { Image } from "astro:assets";
-import { getCollection } from "astro:content";
+import { getLocalizedCollection, slugFromEntryId } from "@core/content";
 import { t } from "@core/i18n";
 import { pathForLocale } from "@core/nav";
-import { getFilmImage } from "../../features/filme/images";
+import { getFilmImage } from "../../features/films/images";
 import Layout from "../../features/layout/Layout.astro";
 
-const filmEntries = await getCollection("films");
+const filmEntries = await getLocalizedCollection("films", "de");
 const films = filmEntries
-  .map((entry) => ({
-    slug: entry.id,
-    ...entry.data,
-    image: getFilmImage(entry.id),
-  }))
+  .map((entry) => {
+    const slug = slugFromEntryId(entry.id);
+    const image = getFilmImage(slug);
+    return { slug, ...entry.data, image };
+  })
   .filter((f): f is typeof f & { image: NonNullable<typeof f.image> } => f.image != null);
 ---
 
@@ -42,7 +42,7 @@ const films = filmEntries
             <div class="min-w-0 flex-1">
               <h2 class="mb-1 text-xl font-bold text-black md:text-2xl">
                 <a
-                  href={pathForLocale(`/filme/${film.slug}`, "de")}
+                  href={pathForLocale(`/films/${film.slug}`, "de")}
                   class="text-black no-underline hover:text-[#F5B619]"
                 >
                   {film.title}
@@ -51,7 +51,7 @@ const films = filmEntries
               </h2>
               <p class="mb-4 text-black/90">{film.shortDescription}</p>
               <a
-                href={pathForLocale(`/filme/${film.slug}`, "de")}
+                href={pathForLocale(`/films/${film.slug}`, "de")}
                 class="inline-block font-bold text-[#F5B619] no-underline hover:underline"
               >
                 {t("ui.readMore", "de")}

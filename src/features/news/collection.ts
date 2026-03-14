@@ -1,5 +1,6 @@
 /**
- * News collection – file-based Astro content, loaded from feature folder.
+ * News collection – one file per locale per item under content/{lang}/{slug}.md.
+ * Entry id format: de/eurimages-the-postman, en/eurimages-the-postman.
  */
 import { z } from "astro/zod";
 import { defineCollection } from "astro:content";
@@ -7,10 +8,8 @@ import { glob } from "astro/loaders";
 
 const newsSchema = z.object({
   pubDate: z.coerce.date(),
-  titleDe: z.string().optional(),
-  titleEn: z.string().optional(),
-  bodyDe: z.string(),
-  bodyEn: z.string(),
+  title: z.string().optional(),
+  body: z.string(),
 });
 
 export const newsCollection = defineCollection({
