@@ -23,7 +23,7 @@ export default defineConfig({
     plugins: [tailwindcss()],
     server: {
       host: true,
-      allowedHosts: [".asr.lat"],
+      allowedHosts: [".asr.lat", "agents"],
     },
   },
   integrations: [preact(), sitemap()],
