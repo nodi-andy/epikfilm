@@ -8,6 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SITE_URL: ${{ github.ref_name == 'main' && 'https://epik-film.astral-deployments.workers.dev' || 'https://epik-film-preview.astral-deployments.workers.dev' }}
+      PUBLIC_PROJECT_NAME: epik film
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
