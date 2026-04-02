@@ -16,9 +16,9 @@ const news = newsEntries.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDat
     <ul class="space-y-24 md:space-y-36">
       {
         news.map((entry) => (
-          <li>
+          <li class="flex flex-col gap-2 md:flex-row md:gap-8">
             <time
-              class="block text-black"
+              class="shrink-0 text-black md:w-48"
               datetime={entry.data.pubDate.toISOString()}
             >
               {entry.data.pubDate.toLocaleDateString("de-DE", {
@@ -26,7 +26,7 @@ const news = newsEntries.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDat
                 month: "long",
               })}
             </time>
-            <p class="mt-2 text-black">{entry.data.body}</p>
+            <p class="text-black">{entry.data.body}</p>
           </li>
         ))
       }
