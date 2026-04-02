@@ -16,10 +16,7 @@ const films = filmEntries
     const image = getFilmImage(slug);
     return { slug, ...entry.data, image };
   })
-  .filter(
-    (f): f is typeof f & { image: NonNullable<typeof f.image> } =>
-      f.image != null,
-  )
+  .filter((f): f is typeof f & { image: NonNullable<typeof f.image> } => f.image != null)
   .sort((a, b) => a.order - b.order);
 ---
 

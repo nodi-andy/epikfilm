@@ -3,10 +3,7 @@
  * Core i18n imports dictionaries from here. Add new feature translation modules when needed.
  */
 
-import {
-  layoutTranslationsDe,
-  layoutTranslationsEn,
-} from "./features/layout/translations";
+import { layoutTranslationsDe, layoutTranslationsEn } from "./features/layout/translations";
 import {
   productionServiceTranslationsDe,
   productionServiceTranslationsEn,

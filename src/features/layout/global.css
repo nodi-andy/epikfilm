@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+@theme {
+  --font-sans: "europa", sans-serif;
+}
+
 @layer base {
   html {
     @apply scroll-smooth;
@@ -8,5 +12,7 @@
 
   body {
     @apply antialiased;
+    font-size: 19px;
+    line-height: 30px;
   }
 }

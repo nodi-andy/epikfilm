@@ -61,8 +61,7 @@ export const layoutTranslationsEn = {
     contactTitle: "Contact",
     aboutTitle: "About us",
     productionServiceTitle: "Production Service",
-    productionServiceSubtitle:
-      "Production service in KRG (Kurdish Region of Iraq) and Turkey",
+    productionServiceSubtitle: "Production service in KRG (Kurdish Region of Iraq) and Turkey",
     ourServicesTitle: "Our Services",
     concludedProjectsTitle: "Concluded Projects (Selection)",
     productionServiceContact: "Contact",
