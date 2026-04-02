@@ -16,12 +16,12 @@ const news = newsEntries.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDat
     <h1 class="mb-12 text-3xl font-bold text-black">
       {t("ui.newsTitle", "en")}
     </h1>
-    <ul class="space-y-[140px]">
+    <ul class="space-y-16 md:space-y-20">
       {
         news.map((entry) => (
-          <li class="flex flex-col gap-2 md:flex-row md:gap-8">
+          <li class="flex flex-col gap-1 md:flex-row md:gap-8">
             <time
-              class="shrink-0 text-black md:w-48"
+              class="shrink-0 font-bold text-black md:w-48"
               datetime={entry.data.pubDate.toISOString()}
             >
               {entry.data.pubDate.toLocaleDateString("en-GB", {
@@ -29,7 +29,7 @@ const news = newsEntries.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDat
                 month: "long",
               })}
             </time>
-            <p class="text-black" set:html={entry.data.body} />
+            <div class="text-black" set:html={entry.data.body} />
           </li>
         ))
       }
