@@ -15,4 +15,13 @@
     font-size: 19px;
     line-height: 30px;
   }
+
+  /* Inline links within news body text etc. */
+  p a {
+    color: #f5b619;
+    text-decoration: none;
+  }
+  p a:hover {
+    text-decoration: underline;
+  }
 }

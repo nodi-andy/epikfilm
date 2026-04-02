@@ -30,6 +30,25 @@ const navLinks = mainNavKeys.map((item) => ({
 <header
   class={`relative ${centered ? "border-none bg-white" : "border-b border-black/10 bg-white"}`}
 >
+  {/* Language switcher – always top-right for consistent placement */}
+  {centered && (
+    <div class="absolute right-4 top-4 z-10 flex gap-1 text-sm font-bold text-black/70">
+      <a
+        href={hrefDe}
+        class={`rounded px-2 py-1 no-underline ${locale === "de" ? "text-[#F5B619]" : "hover:text-black"}`}
+        aria-current={locale === "de" ? "page" : undefined}
+      >
+        de
+      </a>
+      <a
+        href={hrefEn}
+        class={`rounded px-2 py-1 no-underline ${locale === "en" ? "text-[#F5B619]" : "hover:text-black"}`}
+        aria-current={locale === "en" ? "page" : undefined}
+      >
+        en
+      </a>
+    </div>
+  )}
   <div
     class={centered
       ? "container mx-auto flex max-w-6xl flex-col items-center justify-center gap-6 px-4 py-8 md:gap-8 md:py-12"
@@ -63,25 +82,27 @@ const navLinks = mainNavKeys.map((item) => ({
           </a>
         ))
       }
-      <span
-        class="ml-2 flex gap-1 text-sm font-bold text-black/70"
-        aria-label={locale === "de" ? "Sprache" : "Language"}
-      >
-        <a
-          href={hrefDe}
-          class={`rounded px-2 py-1 no-underline ${locale === "de" ? "text-[#F5B619]" : "hover:text-black"}`}
-          aria-current={locale === "de" ? "page" : undefined}
+      {!centered && (
+        <span
+          class="ml-2 flex gap-1 text-sm font-bold text-black/70"
+          aria-label={locale === "de" ? "Sprache" : "Language"}
         >
-          de
-        </a>
-        <a
-          href={hrefEn}
-          class={`rounded px-2 py-1 no-underline ${locale === "en" ? "text-[#F5B619]" : "hover:text-black"}`}
-          aria-current={locale === "en" ? "page" : undefined}
-        >
-          en
-        </a>
-      </span>
+          <a
+            href={hrefDe}
+            class={`rounded px-2 py-1 no-underline ${locale === "de" ? "text-[#F5B619]" : "hover:text-black"}`}
+            aria-current={locale === "de" ? "page" : undefined}
+          >
+            de
+          </a>
+          <a
+            href={hrefEn}
+            class={`rounded px-2 py-1 no-underline ${locale === "en" ? "text-[#F5B619]" : "hover:text-black"}`}
+            aria-current={locale === "en" ? "page" : undefined}
+          >
+            en
+          </a>
+        </span>
+      )}
     </nav>
     {!centered && (
       <MobileNav

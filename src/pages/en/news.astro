@@ -16,7 +16,7 @@ const news = newsEntries.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDat
     <h1 class="mb-12 text-3xl font-bold text-black">
       {t("ui.newsTitle", "en")}
     </h1>
-    <ul class="space-y-24 md:space-y-36">
+    <ul class="space-y-[140px]">
       {
         news.map((entry) => (
           <li class="flex flex-col gap-2 md:flex-row md:gap-8">
@@ -29,7 +29,7 @@ const news = newsEntries.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDat
                 month: "long",
               })}
             </time>
-            <p class="text-black">{entry.data.body}</p>
+            <p class="text-black" set:html={entry.data.body} />
           </li>
         ))
       }
