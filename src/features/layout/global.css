@@ -16,12 +16,12 @@
     line-height: 30px;
   }
 
-  /* Inline links within news body text etc. */
-  p a {
+  /* Inline content links (news body, articles, etc.) */
+  main a[href^="http"] {
     color: #f5b619;
     text-decoration: none;
   }
-  p a:hover {
+  main a[href^="http"]:hover {
     text-decoration: underline;
   }
 }
