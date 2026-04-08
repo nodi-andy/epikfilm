@@ -83,7 +83,7 @@ export default function MobileNav({
             {navLinks.map((item) => (
               <a
                 href={item.href}
-                class={`block rounded px-4 py-3 text-left font-bold no-underline ${item.isActive ? "bg-black text-white" : "text-black hover:bg-black/5"}`}
+                class={`block rounded px-4 py-3 text-left font-bold no-underline ${item.isActive ? "text-[#F5B619]" : "text-black/70 hover:text-black"}`}
                 aria-current={item.isActive ? "page" : undefined}
                 onClick={() => setOpen(false)}
               >

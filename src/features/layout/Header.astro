@@ -79,7 +79,7 @@ const navLinks = mainNavKeys.map((item) => ({
         mainNavKeys.map((item) => (
           <a
             href={pathForLocale(item.path, locale)}
-            class={`rounded px-3 py-2 text-sm font-bold no-underline transition-colors md:px-4 md:text-base ${isActiveNavItem(item.path) ? "bg-black text-white" : "text-black hover:bg-black/5"}`}
+            class={`rounded px-3 py-2 text-sm font-bold no-underline transition-colors md:px-4 md:text-base ${isActiveNavItem(item.path) ? "text-[#F5B619]" : "text-black/70 hover:text-black"}`}
             aria-current={isActiveNavItem(item.path) ? "page" : undefined}
           >
             {t(item.key, locale)}
