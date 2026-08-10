@@ -6,5 +6,3 @@ import type { ImageMetadata } from "astro";
 import logoUrl from "./images/logo.png";
 
 export const logo: ImageMetadata = logoUrl;
-export const logoWidth = 440;
-export const logoHeight = 314;

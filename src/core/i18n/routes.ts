@@ -29,13 +29,6 @@ export const routes: Record<Locale, Record<string, string>> = {
 };
 
 /**
- * Returns the translated path segment for a canonical route key in the given locale.
- */
-export function getTranslatedSegment(canonicalRoute: string, locale: Locale): string {
-  return routes[locale][canonicalRoute] ?? canonicalRoute;
-}
-
-/**
  * Returns a function that builds a full URL path for the given locale:
  * - Translates the first path segment using the route map (e.g. /films -> /filme for DE).
  * - For EN, prepends /en; for DE (default), no prefix.
@@ -71,26 +64,6 @@ export function getCanonicalRouteFromSegment(segment: string, locale: Locale): s
 }
 
 /**
- * From the current URL, get the canonical route key (e.g. "films") if the path matches a known route.
- * Used when building language-switcher links so we can point to the same page in the other locale.
- */
-export function getRouteFromUrl(url: URL): string | undefined {
-  const pathname = url.pathname;
-  const parts = pathname.split("/").filter(Boolean);
-  // EN: ["en", "films", "slug"] -> first content segment is "films"
-  // DE: ["filme", "slug"] -> first content segment is "filme"
-  const firstSegment = parts[0];
-  const secondSegment = parts[1];
-  if (firstSegment === "en" && secondSegment) {
-    return getCanonicalRouteFromSegment(secondSegment, "en") ?? secondSegment;
-  }
-  if (firstSegment) {
-    return getCanonicalRouteFromSegment(firstSegment, "de") ?? firstSegment;
-  }
-  return undefined;
-}
-
-/**
  * Convert a path (possibly with translated segment, e.g. /filme/ganz-unten) to canonical form
  * (e.g. /films/ganz-unten) using the given locale. Use when building language-switcher links.
  */
@@ -103,5 +76,5 @@ export function toCanonicalPath(path: string, locale: Locale): string {
   if (!firstSegment) return p;
   const canonicalFirst = getCanonicalRouteFromSegment(firstSegment, locale) ?? firstSegment;
   const rest = segments.slice(1);
-  return canonicalFirst ? `/${canonicalFirst}${rest.length ? "/" + rest.join("/") : ""}` : p;
+  return canonicalFirst ? `/${canonicalFirst}${rest.length ? `/${rest.join("/")}` : ""}` : p;
 }

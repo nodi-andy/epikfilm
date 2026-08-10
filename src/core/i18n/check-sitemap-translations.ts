@@ -16,8 +16,11 @@ const LOC_RE = /<\s*loc\s*>([^<]+)<\/\s*loc\s*>/gi;
 
 function extractLocs(xml: string): string[] {
   const out: string[] = [];
-  let m: RegExpExecArray | null;
-  while ((m = LOC_RE.exec(xml)) !== null) out.push(m[1].trim());
+  let m: RegExpExecArray | null = LOC_RE.exec(xml);
+  while (m !== null) {
+    out.push(m[1].trim());
+    m = LOC_RE.exec(xml);
+  }
   return out;
 }
 
@@ -91,7 +94,9 @@ export async function checkSitemapTranslations(options: {
 
   let pageUrls: string[];
   try {
-    pageUrls = baseUrl ? await fetchSitemapUrls(baseUrl) : await readSitemapFromDist(distPath!);
+    pageUrls = baseUrl
+      ? await fetchSitemapUrls(baseUrl)
+      : await readSitemapFromDist(distPath as string);
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
     return { ok: false, missing: [], errors: [msg] };

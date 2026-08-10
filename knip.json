@@ -2,12 +2,5 @@
   "$schema": "https://unpkg.com/knip@5/schema.json",
   "entry": ["src/**/*.test.ts", "e2e/**/*.ts"],
   "tags": ["-lintignore"],
-  "ignoreFiles": [
-    "dist/**",
-    ".astro/**",
-    ".astral/**",
-    ".wrangler/**",
-    "playwright-report/**",
-    "test-results/**"
-  ]
+  "ignoreExportsUsedInFile": true
 }
