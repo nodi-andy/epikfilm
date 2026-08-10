@@ -5,7 +5,7 @@
 export const productionServiceTranslationsDe = {
   productionService: {
     intro:
-      "Unsere Arbeit umfasst auch Produktion Services für internationale Filmprojekte in der Kurdischen Region des Nordiraks und in der Türkei. Wir begleiten Produktionen umfassend vor Ort – mit einem mehrsprachigen, hoch erfahrenen Filmteam und enger Zusammenarbeit mit lokalen Regierungsstellen, Sicherheitsfirmen, Verleihern sowie einem umfangreichen Fundus für Requisiten, Kostüme und technisches Equipment. Dank unserer regionalen Verankerung und jahrelangen Partnerschaften ermöglichen wir effiziente, sichere und kreativ anspruchsvolle Umsetzungen in komplexen Produktionsumfeldern.",
+      "Unsere Arbeit umfasst auch Produktion Services für internationale Filmprojekte in der Kurdischen Region des Nordiraks und in der Türkei. Wir begleiten Produktionen umfassend vor Ort, mit einem mehrsprachigen, hoch erfahrenen Filmteam und enger Zusammenarbeit mit lokalen Regierungsstellen, Sicherheitsfirmen, Verleihern sowie einem umfangreichen Fundus für Requisiten, Kostüme und technisches Equipment. Dank unserer regionalen Verankerung und jahrelangen Partnerschaften ermöglichen wir effiziente, sichere und kreativ anspruchsvolle Umsetzungen in komplexen Produktionsumfeldern.",
     service1Title: "Location Scouting & Drehgenehmigungen",
     service1Body:
       "Zugang zu einzigartigen urbanen und ländlichen Motiven, historischen Schauplätzen und zeitgenössischen Settings. Wir übernehmen die gesamte Abwicklung von Drehgenehmigungen und behördlichen Abstimmungen.",

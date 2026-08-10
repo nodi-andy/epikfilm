@@ -27,7 +27,7 @@ export const layoutTranslationsDe = {
     aboutTitle: "Über uns",
     productionServiceTitle: "Service Produktion",
     productionServiceSubtitle:
-      "Service Produktion in KRG – Kurdish Regional Government (Nord-Irak) und der Türkei",
+      "Service Produktion in KRG (Kurdish Regional Government, Nord-Irak) und der Türkei",
     ourServicesTitle: "Unsere Leistungen",
     concludedProjectsTitle: "Abgeschlossene Projekte (Auswahl)",
     productionServiceContact: "Kontakt",
