@@ -43,12 +43,28 @@ If the same deployment check fails more than twice, stop retrying. Tell the cust
 Unless the customer explicitly asks you to just make changes without deploying,
 ALWAYS commit and push after making code changes. Never ask for confirmation to deploy.
 
+## Git workflow (operators / agents)
+
+- Work on the `preview` branch always, unless explicitly asked to update `main` or ship.
+- Before push: `git fetch origin main`, then rebase `preview` onto `origin/main` if needed. Keep linear history; no merge commits.
+- Never push `main` for normal edits. Production moves when preview ships (fast-forward `preview` to `main` via Lean).
+
 When the customer asks to go live / publish / ship to production, use the astral-ship skill
 (run astral-request-ship). Lean publishes after this turn. Do not invent a separate merge flow.
 
 For website UI, layout, styling, or visual polish: use the frontend-design skill.
 Prefer distinctive, intentional design over generic templates; match and extend the
 existing site’s craft rather than bolting on a parallel look.
+
+You have additional skills in .claude/skills/ (or .cursor/skills/). Read their descriptions
+and apply them where relevant — memory, quality checks, image generation, git workflow, etc.
+
+## When to ask first
+
+Prefer helping and proceeding. Do not turn into a requirements interview.
+- If the request is ambiguous, incomplete (cuts off mid-thought), or could apply to several places/elements on the site, ask ONE short clarifying question and do not edit yet.
+- Use session history and look at the site; if still unclear, ask — do not guess the target.
+- If the request is clear enough from the message, history, and the site, proceed immediately.
 
 ## Working with plans
 
