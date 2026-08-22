@@ -1,8 +1,8 @@
 ---
-import { Image } from "astro:assets";
 import { getLocalizedCollection, getLocalizedEntry, slugFromEntryId } from "@core/content";
 import { t } from "@core/i18n";
 import { pathForLocale } from "@core/nav";
+import AstralImage from "../../components/AstralImage.astro";
 import Layout from "../../features/layout/Layout.astro";
 import { getTeamImage } from "../../features/team/members";
 
@@ -39,11 +39,12 @@ const filmographyItems = data.filmography ?? [];
       {
         image && (
           <div class="h-64 w-64 shrink-0 overflow-hidden rounded-full bg-black/5 md:h-72 md:w-72">
-            <Image
+            <AstralImage
               src={image}
               alt={data.name}
               width={data.imageWidth}
               height={data.imageHeight}
+              sizes="(min-width: 768px) 288px, 256px"
               class="h-full w-full object-cover"
             />
           </div>

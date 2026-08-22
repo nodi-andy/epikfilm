@@ -16,7 +16,8 @@ export default defineConfig({
   site: SITE_URL,
   output: "server",
   adapter: cloudflare({
-    imageService: "passthrough",
+    // Build-time sharp transforms so AstralImage widths/srcset work on prerender.
+    imageService: "compile",
     prerenderEnvironment: "node",
   }),
   vite: {

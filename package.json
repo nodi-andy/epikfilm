@@ -7,7 +7,7 @@
     "build": "astro build",
     "preview": "wrangler types && bun scripts/strip-wrangler-legacy-env.mjs && wrangler dev --config dist/server/wrangler.json --ip 127.0.0.1 --port 4445",
     "postbuild": "bun scripts/strip-wrangler-legacy-env.mjs",
-    "check": "bunx biome check . --write && astro check && bunx knip",
+    "check": "bunx biome check . --write && astro check && bunx knip && bun scripts/check-no-raw-img.mjs",
     "smoke": "SMOKE_PORT=4445 bun scripts/smoke.mjs",
     "check:i18n": "bun run src/core/i18n/check-sitemap-translations.ts -- --dist ./dist/client",
     "check:i18n:preview": "bun run src/core/i18n/check-sitemap-translations.ts -- --url http://localhost:4445",
