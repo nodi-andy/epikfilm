@@ -17,6 +17,13 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - run: bun run build
+      - name: Prepare Worker secrets file
+        env:
+          PORTAL_KEY: ${{ secrets.PORTAL_KEY }}
+          LEAN_URL: ${{ secrets.LEAN_URL }}
+        run: |
+          jq -n --arg pk "$PORTAL_KEY" --arg lu "$LEAN_URL" \
+            '{PORTAL_KEY:$pk, LEAN_URL:$lu}' > /tmp/worker-secrets.json
       - name: Deploy production
         if: github.ref_name == 'main'
         uses: cloudflare/wrangler-action@v3
@@ -24,25 +31,21 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy --name epik-film
+      - name: Upload Worker secrets
+        if: github.ref_name == 'main'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          bunx wrangler secret bulk /tmp/worker-secrets.json --name epik-film
+          rm -f /tmp/worker-secrets.json
       - name: Upload preview
         if: github.ref_name == 'preview'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: versions upload --name epik-film --preview-alias preview
-      - name: Upload Worker secrets
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          PORTAL_KEY: ${{ secrets.PORTAL_KEY }}
-          LEAN_URL: ${{ secrets.LEAN_URL }}
-        run: |
-          jq -n --arg pk "$PORTAL_KEY" --arg lu "$LEAN_URL" \
-            '{PORTAL_KEY:$pk, LEAN_URL:$lu}' > /tmp/worker-secrets.json
-          if [ "${{ github.ref_name }}" = "preview" ]; then
-            bunx wrangler versions secret bulk /tmp/worker-secrets.json --name epik-film
-          else
-            bunx wrangler secret bulk /tmp/worker-secrets.json --name epik-film
-          fi
-          rm -f /tmp/worker-secrets.json
+          command: versions upload --name epik-film --preview-alias preview --secrets-file /tmp/worker-secrets.json
+      - name: Clean up Worker secrets file
+        if: github.ref_name == 'preview'
+        run: rm -f /tmp/worker-secrets.json
