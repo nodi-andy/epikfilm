@@ -31,3 +31,18 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: versions upload --name epik-film --preview-alias preview
+      - name: Upload Worker secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PORTAL_KEY: ${{ secrets.PORTAL_KEY }}
+          LEAN_URL: ${{ secrets.LEAN_URL }}
+        run: |
+          jq -n --arg pk "$PORTAL_KEY" --arg lu "$LEAN_URL" \
+            '{PORTAL_KEY:$pk, LEAN_URL:$lu}' > /tmp/worker-secrets.json
+          if [ "${{ github.ref_name }}" = "preview" ]; then
+            bunx wrangler versions secret bulk /tmp/worker-secrets.json --name epik-film
+          else
+            bunx wrangler secret bulk /tmp/worker-secrets.json --name epik-film
+          fi
+          rm -f /tmp/worker-secrets.json
