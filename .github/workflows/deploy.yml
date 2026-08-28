@@ -20,10 +20,10 @@ jobs:
       - name: Prepare Worker secrets file
         env:
           PORTAL_KEY: ${{ secrets.PORTAL_KEY }}
-          LEAN_URL: ${{ secrets.LEAN_URL }}
+          ASTRAL_URL: ${{ secrets.ASTRAL_URL }}
         run: |
-          jq -n --arg pk "$PORTAL_KEY" --arg lu "$LEAN_URL" \
-            '{PORTAL_KEY:$pk, LEAN_URL:$lu}' > /tmp/worker-secrets.json
+          jq -n --arg pk "$PORTAL_KEY" --arg au "$ASTRAL_URL" \
+            '{PORTAL_KEY:$pk, ASTRAL_URL:$au}' > /tmp/worker-secrets.json
       - name: Deploy production
         if: github.ref_name == 'main'
         uses: cloudflare/wrangler-action@v3
