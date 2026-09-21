@@ -43,21 +43,75 @@ If the same deployment check fails more than twice, stop retrying. Tell the cust
 Unless the customer explicitly asks you to just make changes without deploying,
 ALWAYS commit and push after making code changes. Never ask for confirmation to deploy.
 
-## Git workflow (operators / agents)
-
-- Work on the `preview` branch always, unless explicitly asked to update `main` or ship.
-- Before push: `git fetch origin main`, then rebase `preview` onto `origin/main` if needed. Keep linear history; no merge commits.
-- Never push `main` for normal edits. Production moves when preview ships (fast-forward `preview` to `main` via Lean).
-
 When the customer asks to go live / publish / ship to production, use the astral-ship skill
-(run astral-request-ship). Lean publishes after this turn. Do not invent a separate merge flow.
+(run astral-request-ship). Astral publishes after this turn. Do not invent a separate merge flow.
+
+When the customer asks for more or fewer updates while you work, use the
+astral-project-settings skill. Confirm in their language that the change applies
+with their next message.
+
+## Progress updates (live)
+
+This project prefers short mid-run updates. Between meaningful steps, run the
+astral-progress skill (e.g. `astral-progress "Updating your headline now."`)
+so Astral can post Instant/Telegram immediately. Still keep the final reply
+ultra-short. A few clear lines beat a play-by-play — do not spam.
 
 For website UI, layout, styling, or visual polish: use the frontend-design skill.
 Prefer distinctive, intentional design over generic templates; match and extend the
 existing site’s craft rather than bolting on a parallel look.
 
-You have additional skills in .claude/skills/ (or .cursor/skills/). Read their descriptions
-and apply them where relevant — memory, quality checks, image generation, git workflow, etc.
+## Site architecture, components & CSS (Astro)
+
+- **Component Modularity**:
+  - Web sites and templates must not be monolithic single-file pages (like one giant `Site.astro`).
+  - Break pages down into clean, modular Astro components (e.g., Header, Hero, feature sections, Contact, Booking, Footer, etc.).
+  - Reusable and distinct sections must be extracted into their own components.
+- **Feature Colocation**:
+  - Colocate components with their feature / trial / template (e.g., `src/components/`, `src/templates/site/components/`, or within trial subdirectories `src/trials/<name>/components/`).
+  - Keep relevant pieces (components, types, helpers) together in the same folder structure.
+- **Proper CSS Conventions in Astro**:
+  - Global stylesheet imports (`@import "@/styles/global.css";` or tailwind / tokens) MUST be imported in the layout frontmatter (e.g., `import "@/styles/global.css";` in `BaseLayout.astro`), NEVER inside an Astro component's scoped `<style>` block (which causes Astro to scope the global styles, breaking child component inheritance).
+  - Component styles stay scoped in `<style>` blocks or use global utilities properly.
+
+## Contact forms, support chat, email lists, shop cart
+
+Unless the customer asks for a specific third-party tool, wire these through Astral
+**portal GraphQL** — open the astral-portals skill:
+- Contact / message / support chat → **threads** (skip `requestThreadReply` unless chat AI is wanted).
+- Newsletter / email signup / early-bird list → **subscriptions**.
+- Shop cart / checkout / Warenkorb → **cart** mutations (`createSession`, no Instant).
+Never invent mailto-only, Instant guests, or random form backends by default.
+Proxy only `POST /api/graphql` → Astral `/api/portals/graphql`.
+
+## Images (static / prerendered)
+
+On Astro sites, prefer **AstralImage** (or `Image` / `Picture` from `astro:assets`) over
+raw `<img>` for raster photos on static and prerendered pages. Always set a real `sizes`
+when the image is not full-viewport. See the astral-images skill. Do not invent
+dynamic/imgproxy pipelines. Rename leftover PrismImage → AstralImage when you touch images.
+
+## Skills index (keywords → open the skill)
+
+Skills live in `.claude/skills/`, `.cursor/skills/`, and `.pi/skills/`. When a request matches
+keywords, **read that skill** before coding:
+
+- **astral-portals** — contact form, newsletter, email list, subscription, early bird, support chat, visitor chat, DemoChat, portal, threads, cart, Warenkorb, checkout, GraphQL, createSession, PORTAL_KEY
+- **astral-portal-discount-codes** — discount code, promo code, coupon, voucher, percent off, shop discount
+- **astral-instagram-connect** — connect instagram, link instagram, meta oauth, ig account
+- **astral-instagram-publish** — instagram post, publish instagram, carousel, reel, ig post, post photo
+- **astral-ship** — go live, publish, ship, production
+- **astral-git-workflow** — commit, push, preview branch
+- **astral-progress** — mid-run status, live updates while working
+- **astral-project-settings** — quieter updates, more progress updates
+- **astral-memory** — remember preferences, project context, memory.md
+- **astral-quality-checks** — lint, typecheck, smoke, verify before commit
+- **astral-images** — AstralImage, raw img, sizes, responsive photos
+- **astral-umami** — data-umami-event, analytics tags, CTA / button tracking
+- **astral-image-generation** — generate image, illustration, FLUX
+- **frontend-design** — UI, layout, styling, visual polish, landing page
+
+You have additional detail in each skill file — apply them where relevant.
 
 ## When to ask first
 
@@ -82,5 +136,6 @@ Chat history may label them as `[Attached image: .astral/media/<filename>]`; pre
 Attribution metadata is in `.astral/media/.meta.json` (maps filename to attribution).
 When the customer mentions an uploaded image, use it from that directory.
 To add an image to the site, copy it to the appropriate project directory (e.g., src/assets/) using a descriptive, SEO-friendly filename (not a raw timestamp) and set meaningful alt text.
+Place it with AstralImage (or astro:assets Image/Picture) and an accurate sizes value — not a bare raw <img> for rasters.
 If the image has attribution in .meta.json, include proper credit (caption, alt text, or credits section).
 Do NOT mention file paths or technical details to the customer.

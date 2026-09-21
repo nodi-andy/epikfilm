@@ -66,6 +66,7 @@ const concludedProjects = [...rawProjects].sort(
               class="cursor-pointer rounded-lg focus:outline-none focus:ring-2 focus:ring-[#F5B619] focus:ring-offset-2"
               data-open-gallery="hero"
               data-open-index={index}
+              data-umami-event="production-gallery-open"
             >
               <Image
                 src={src}
@@ -109,6 +110,7 @@ const concludedProjects = [...rawProjects].sort(
                     class="w-full cursor-pointer rounded-lg focus:outline-none focus:ring-2 focus:ring-[#F5B619] focus:ring-offset-2"
                     data-open-gallery="gallery"
                     data-open-index={index}
+                    data-umami-event="production-gallery-open"
                   >
                     <Image
                       src={src}
@@ -158,6 +160,7 @@ const concludedProjects = [...rawProjects].sort(
       {t("ui.productionServiceContact", locale)}: <a
         href="mailto:office@epikfilm.com"
         class="text-[#F5B619] underline hover:no-underline"
+        data-umami-event="contact-mail"
         >office@epikfilm.com</a
       >
     </p>

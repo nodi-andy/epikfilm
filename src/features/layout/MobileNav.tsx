@@ -48,6 +48,7 @@ export default function MobileNav({
         aria-label={ariaLabelMenu}
         aria-expanded={open}
         aria-controls="mobile-nav-panel"
+        data-umami-event="mobile-nav-toggle"
         onClick={() => setOpen((v) => !v)}
       >
         {open ? (
