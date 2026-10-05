@@ -107,6 +107,7 @@ keywords, **read that skill** before coding:
 - **astral-memory** — remember preferences, project context, memory.md
 - **astral-quality-checks** — lint, typecheck, smoke, verify before commit
 - **astral-images** — AstralImage, raw img, sizes, responsive photos
+- **astral-instant** — per-project Instant DB, schema, perms, push dev
 - **astral-umami** — data-umami-event, analytics tags, CTA / button tracking
 - **astral-image-generation** — generate image, illustration, FLUX
 - **frontend-design** — UI, layout, styling, visual polish, landing page
