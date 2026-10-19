@@ -14,6 +14,9 @@ if (!SITE_URL) {
 // https://astro.build/config
 export default defineConfig({
   site: SITE_URL,
+  // Astro 7 defaults to "jsx" compression, which drops the space between a text
+  // node and a following inline element (footer "2026" + "epik film").
+  compressHTML: true,
   output: "server",
   adapter: cloudflare({
     // Build-time sharp transforms so AstralImage widths/srcset work on prerender.
