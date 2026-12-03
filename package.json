@@ -5,21 +5,25 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "wrangler types && bun scripts/strip-wrangler-legacy-env.mjs && wrangler dev --config dist/server/wrangler.json --ip 127.0.0.1 --port 4445",
-    "postbuild": "bun scripts/strip-wrangler-legacy-env.mjs",
+    "start": "node ./dist/server/entry.mjs",
+    "preview": "astro preview --host 127.0.0.1 --port 4445",
     "check": "bunx biome check . --write && astro check && bunx knip && bun scripts/check-no-raw-img.mjs",
-    "smoke": "SMOKE_PORT=4445 bun scripts/smoke.mjs",
+    "smoke": "node scripts/smoke.mjs",
     "check:i18n": "bun run src/core/i18n/check-sitemap-translations.ts -- --dist ./dist/client",
     "check:i18n:preview": "bun run src/core/i18n/check-sitemap-translations.ts -- --url http://localhost:4445",
     "generate:favicons": "bun run scripts/generate-favicons.ts",
     "test": "bun test && bunx playwright test"
   },
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "dependencies": {
-    "@astrojs/cloudflare": "14.4.2",
+    "@astrojs/node": "11.1.15",
     "@astrojs/preact": "6.1.1",
     "@astrojs/sitemap": "3.7.4",
     "astro": "7.4.2",
-    "preact": "11.0.2"
+    "preact": "11.0.2",
+    "sharp": "^0.35.5"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
@@ -29,9 +33,7 @@
     "@tailwindcss/vite": "^4.3.3",
     "@types/bun": "^1.4.4",
     "knip": "^6.43.0",
-    "sharp": "^0.35.5",
     "tailwindcss": "^4.3.3",
-    "typescript": "6.0.3",
-    "wrangler": "^4.152.0"
+    "typescript": "6.0.3"
   }
 }

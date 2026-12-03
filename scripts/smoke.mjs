@@ -1,162 +1,76 @@
-#!/usr/bin/env bun
+#!/usr/bin/env node
 /**
- * Build + local preview HTTP smoke for Cloudflare Worker sites.
- *
- * Wrangler's public proxy port can accept TCP but never answer in some
- * sandboxes; the inner userWorker URL (from debug logs) remains healthy.
- * We prefer that URL when present, with short fetch timeouts so CI never hangs.
+ * Build + HTTP smoke test of the standalone Node server (the same entry point
+ * the Cloud Run container starts).
  *
  * Env:
- *   SMOKE_PORT — default 4321
+ *   SMOKE_PORT  — default 4445
  *   SMOKE_PATHS — comma-separated paths (default "/")
+ *   SMOKE_SKIP_BUILD=1 — test the existing dist/ without rebuilding
  */
 import { spawn } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { setTimeout as sleep } from "node:timers/promises";
 
-const port = Number(process.env.SMOKE_PORT || 4321);
+const port = Number(process.env.SMOKE_PORT || 4445);
 const paths = (process.env.SMOKE_PATHS || "/")
   .split(",")
   .map((p) => p.trim())
   .filter(Boolean)
   .map((p) => (p.startsWith("/") ? p : `/${p}`));
 
-const pkg = JSON.parse(readFileSync("package.json", "utf8"));
-const scripts = pkg.scripts ?? {};
+// Build with whichever package manager started this script.
+const packageManager = (process.env.npm_config_user_agent || "").startsWith("bun") ? "bun" : "npm";
 
-function run(cmd, args) {
+function run(command) {
   return new Promise((resolve, reject) => {
-    const child = spawn(cmd, args, { stdio: "inherit", shell: true });
+    const child = spawn(command, { stdio: "inherit", shell: true });
+    child.on("error", reject);
     child.on("exit", (code) =>
-      code === 0 ? resolve() : reject(new Error(`${cmd} ${args.join(" ")} → ${code}`)),
+      code === 0 ? resolve() : reject(new Error(`${command} → exit code ${code}`)),
     );
   });
 }
 
-function killTree(child) {
-  if (!child.pid) return;
-  try {
-    process.kill(-child.pid, "SIGTERM");
-  } catch {
-    try {
-      child.kill("SIGTERM");
-    } catch {
-      // already gone
-    }
-  }
-}
-
-async function fetchWithTimeout(url, headers = {}, ms = 5000) {
-  return fetch(url, {
-    headers,
-    signal: AbortSignal.timeout(ms),
-  });
-}
-
-/**
- * Start wrangler with debug logs and resolve the reachable base URL.
- * Prefers the inner userWorker port when the public proxy is stuck.
- */
-function startWorkerPreview() {
-  let log = "";
-  const child = spawn(
-    "bun",
-    [
-      "x",
-      "wrangler",
-      "dev",
-      "--config",
-      "dist/server/wrangler.json",
-      "--ip",
-      "127.0.0.1",
-      "--port",
-      String(port),
-      "--log-level",
-      "debug",
-    ],
-    {
-      stdio: ["ignore", "pipe", "pipe"],
-      shell: false,
-      detached: true,
-      env: { ...process.env },
-    },
-  );
-
-  const onChunk = (buf) => {
-    const text = buf.toString();
-    log += text;
-    process.stdout.write(text);
-  };
-  child.stdout?.on("data", onChunk);
-  child.stderr?.on("data", onChunk);
-
-  return { child, getLog: () => log };
-}
-
-function parseWorkerEndpoint(log) {
-  const portMatch = log.match(/userWorkerUrl"\s*:\s*\{[^}]*"port"\s*:\s*"(\d+)"/);
-  const secretMatch = log.match(/MF-Proxy-Shared-Secret"\s*:\s*"([^"]+)"/);
-  if (portMatch) {
-    return {
-      base: `http://127.0.0.1:${portMatch[1]}`,
-      headers: secretMatch ? { "MF-Proxy-Shared-Secret": secretMatch[1] } : {},
-    };
-  }
-  if (/Ready on http:\/\/127\.0\.0\.1:\d+/.test(log)) {
-    return { base: `http://127.0.0.1:${port}`, headers: {} };
-  }
-  return null;
-}
-
-async function waitForEndpoint(getLog, attempts = 120) {
+async function waitForServer(base, server, attempts = 60) {
   for (let i = 0; i < attempts; i++) {
-    const endpoint = parseWorkerEndpoint(getLog());
-    if (endpoint) {
-      try {
-        const res = await fetchWithTimeout(`${endpoint.base}/`, endpoint.headers);
-        if (res.ok || (res.status >= 200 && res.status < 500)) {
-          return endpoint;
-        }
-      } catch {
-        // proxy/public port may hang; keep waiting for inner URL
-      }
+    if (server.exitCode !== null) {
+      throw new Error(`Server exited early with code ${server.exitCode}`);
     }
-    await Bun.sleep(500);
+    try {
+      await fetch(`${base}/`, { signal: AbortSignal.timeout(5000) });
+      return;
+    } catch {
+      // not listening yet
+    }
+    await sleep(500);
   }
   throw new Error(`Server did not become ready on port ${port}`);
 }
 
-await run("bun", ["run", "build"]);
-
-if (!scripts.preview) {
-  console.log("No preview script — build-only smoke OK");
-  process.exit(0);
+if (!process.env.SMOKE_SKIP_BUILD) {
+  await run(`${packageManager} run build`);
 }
 
-// Match preview's strip step before wrangler starts.
-await run("bun", ["scripts/strip-wrangler-legacy-env.mjs"]);
+const server = spawn(process.execPath, ["./dist/server/entry.mjs"], {
+  stdio: "inherit",
+  env: { ...process.env, HOST: "127.0.0.1", PORT: String(port) },
+});
 
-const { child: preview, getLog } = startWorkerPreview();
-
+const base = `http://127.0.0.1:${port}`;
+let failed = false;
 try {
-  const endpoint = await waitForEndpoint(getLog);
+  await waitForServer(base, server);
   for (const path of paths) {
-    const url = `${endpoint.base}${path}`;
-    const res = await fetchWithTimeout(url, endpoint.headers);
+    const res = await fetch(`${base}${path}`, { signal: AbortSignal.timeout(15000) });
     if (!res.ok) {
-      throw new Error(`GET ${url} → ${res.status}`);
+      throw new Error(`GET ${path} → ${res.status}`);
     }
     console.log(`OK ${res.status} ${path}`);
   }
+} catch (error) {
+  failed = true;
+  console.error(error instanceof Error ? error.message : error);
 } finally {
-  killTree(preview);
-  await Bun.sleep(300);
-  try {
-    if (preview.pid) process.kill(-preview.pid, "SIGKILL");
-  } catch {
-    try {
-      preview.kill("SIGKILL");
-    } catch {
-      // already gone
-    }
-  }
+  server.kill();
 }
+process.exit(failed ? 1 : 0);

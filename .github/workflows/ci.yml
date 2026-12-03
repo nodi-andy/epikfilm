@@ -1,0 +1,42 @@
+name: CI
+on:
+  push:
+    branches: [main, preview]
+  pull_request:
+
+# Checks only. Deployment happens on Google Cloud Run, which builds the
+# Dockerfile (see README.md).
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: http://localhost:4445
+      PUBLIC_PROJECT_NAME: epik film
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run check
+      - run: bun run smoke
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the Cloud Run image
+        run: docker build -t epik-film .
+      - name: Start the container and request the homepage
+        run: |
+          docker run -d --name epik-film -p 8080:8080 epik-film
+          for i in $(seq 1 30); do
+            if curl -fsS -o /dev/null http://localhost:8080/; then
+              echo "Container answers on port 8080"
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs epik-film
+          exit 1
