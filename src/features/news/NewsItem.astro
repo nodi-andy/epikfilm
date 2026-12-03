@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { slugFromEntryId } from "@core/content";
+import AstralImage from "../../components/AstralImage.astro";
+import { getNewsImages } from "./images";
+
+interface Props {
+  entry: CollectionEntry<"news">;
+}
+
+const { entry } = Astro.props;
+const { title, body, photoAlt, photoCredit, coverAlt } = entry.data;
+const { photo, cover } = getNewsImages(slugFromEntryId(entry.id));
+---
+
+<div class="min-w-0 flex-1 text-black">
+  {
+    photo && (
+      <figure class="mb-6">
+        <AstralImage
+          src={photo}
+          alt={photoAlt ?? ""}
+          widths={[360, 480, photo.width]}
+          sizes="(min-width: 768px) 544px, 100vw"
+          class="h-auto w-full"
+        />
+        {photoCredit && <figcaption class="mt-2 text-sm text-neutral-500">{photoCredit}</figcaption>}
+      </figure>
+    )
+  }
+  {title && <h2 class="mb-3 text-2xl leading-tight font-bold">{title}</h2>}
+  <div set:html={body} />
+  {
+    cover && (
+      <AstralImage
+        src={cover}
+        alt={coverAlt ?? ""}
+        widths={[184, cover.width]}
+        sizes="184px"
+        class="mt-8 h-auto w-46"
+      />
+    )
+  }
+</div>

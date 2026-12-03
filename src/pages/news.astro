@@ -1,6 +1,7 @@
 ---
 import { getLocalizedCollection } from "@core/content";
 import Layout from "../features/layout/Layout.astro";
+import NewsItem from "../features/news/NewsItem.astro";
 
 const newsEntries = await getLocalizedCollection("news", "de");
 const news = newsEntries.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
@@ -26,7 +27,7 @@ const news = newsEntries.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDat
                 month: "long",
               })}
             </time>
-            <div class="text-black" set:html={entry.data.body} />
+            <NewsItem entry={entry} />
           </li>
         ))
       }
