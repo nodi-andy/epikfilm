@@ -1,7 +1,7 @@
 ---
 import { getLocalizedCollection, getLocalizedEntry, slugFromEntryId } from "@core/content";
 import { t } from "@core/i18n";
-import { pathForLocale } from "@core/nav";
+import { teamPathForLocale } from "@core/nav";
 import AstralImage from "../../components/AstralImage.astro";
 import Layout from "../../features/layout/Layout.astro";
 import { getTeamImage } from "../../features/team/members";
@@ -15,10 +15,10 @@ export async function getStaticPaths() {
 }
 
 const { slug } = Astro.params;
-if (!slug) return Astro.redirect("/team");
+if (!slug) return Astro.redirect(teamPathForLocale("de"));
 
 const entry = await getLocalizedEntry("team", "de", slug);
-if (!entry) return Astro.redirect("/team");
+if (!entry) return Astro.redirect(teamPathForLocale("de"));
 
 const image = getTeamImage(slug);
 const data = entry.data;
@@ -122,7 +122,7 @@ const filmographyItems = data.filmography ?? [];
 
     <p class="mt-10">
       <a
-        href={pathForLocale("/team", "de")}
+        href={teamPathForLocale("de")}
         class="font-bold text-[#F5B619] no-underline hover:underline"
       >
         {t("ui.backToTeam", "de")}

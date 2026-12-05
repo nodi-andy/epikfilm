@@ -1,0 +1,15 @@
+---
+export const prerender = false;
+
+import Layout from "../../features/layout/Layout.astro";
+import Workshop from "../../features/workshops/Workshop.astro";
+import { workshopTexts } from "../../features/workshops/workshop";
+---
+
+<Layout
+  title={`${workshopTexts.de.pageTitle} – Epik Filmproduktion`}
+  locale="de"
+  pathWithoutLocale="/workshops"
+>
+  <Workshop locale="de" />
+</Layout>

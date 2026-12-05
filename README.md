@@ -32,9 +32,43 @@ For development with hot reload use `bun run dev`.
 | `PUBLIC_PROJECT_NAME` | build | Project name. Required. |
 | `PORT` | runtime | Port to listen on. Cloud Run sets it. |
 | `HOST` | runtime | Interface to listen on. The container uses `0.0.0.0`. |
+| `BOOKING_API_URL` | runtime | Address of the booking backend for the workshop registrations (see below). The container has a default. |
 
 The server needs no secrets and stores no data, so the Cloud Run service
 needs no volumes and can scale to any number of instances.
+
+## Pages
+
+News is the start page (`/`, `/en`); `/news` redirects there. The team is a
+section of "Über uns" (`/ueber-uns#team`), the member pages stay under
+`/team/...`, and `/team` redirects to the section. The menu and its order are
+defined in `src/core/nav.ts`.
+
+## Workshops and registration
+
+The Workshops page and the texts of the registration form are in
+`src/features/workshops/workshop.ts` (dates, times, both languages).
+
+Each date links to `/workshops/anmeldung/<date>`. Registrations and payments
+are not handled by this site: the form talks to `/api/workshops/...`, which
+passes the calls on to the booking backend of the EPIK CASTING service
+(`BOOKING_API_URL`). That service holds the seats, creates and captures the
+PayPal payment and lists the registrations in its backoffice (`/admin`).
+
+- A date on the Workshops page is matched to a date in the backoffice by its
+  day. A date that is missing there, or lies in the past, shows "registration
+  no longer possible"; one without free seats shows "fully booked".
+- The fee and the number of seats come from the backoffice. The time shown on
+  this site comes from `workshop.ts`, so keep both in step.
+- PayPal credentials are set on the booking backend only. While it has none it
+  runs in demo mode: the form shows a notice and a test button instead of
+  PayPal, and registrations are confirmed without payment.
+- If the backend is not reachable, the registration page says so and names the
+  office e-mail address; the rest of the site is unaffected.
+
+To try it locally, start the EPIK CASTING service (`npm start` in its
+repository, port 8080) and start this site with
+`BOOKING_API_URL=http://localhost:8080`.
 
 ## Container
 

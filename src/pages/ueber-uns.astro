@@ -1,5 +1,7 @@
 ---
+import { t } from "@core/i18n";
 import Layout from "../features/layout/Layout.astro";
+import TeamList from "../features/team/TeamList.astro";
 ---
 
 <Layout
@@ -7,7 +9,7 @@ import Layout from "../features/layout/Layout.astro";
   locale="de"
   pathWithoutLocale="/uber_uns"
 >
-  <article class="container mx-auto max-w-3xl px-4 py-16">
+  <article class="container mx-auto max-w-3xl px-4 pt-16 pb-20">
     <h1 class="mb-8 text-3xl font-bold text-black">Über uns</h1>
     <div class="prose prose-lg max-w-none text-black">
       <p>
@@ -33,4 +35,9 @@ import Layout from "../features/layout/Layout.astro";
       </p>
     </div>
   </article>
+
+  <section id="team" class="container mx-auto max-w-3xl scroll-mt-8 px-4 pb-16">
+    <h2 class="mb-12 text-3xl font-bold text-black">{t("ui.teamTitle", "de")}</h2>
+    <TeamList locale="de" />
+  </section>
 </Layout>

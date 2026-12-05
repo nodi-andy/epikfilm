@@ -1,18 +1,11 @@
 ---
+// Start page: the large centered logo with the menu below it, then the news.
 export const prerender = false;
 
-import Header from "../../features/layout/Header.astro";
 import Layout from "../../features/layout/Layout.astro";
+import NewsList from "../../features/news/NewsList.astro";
 ---
 
-<Layout
-  title="Epik Filmproduktion"
-  showFooter={false}
-  showHeader={false}
-  locale="en"
-  pathWithoutLocale="/"
->
-  <div class="flex min-h-screen flex-col items-center justify-center bg-white">
-    <Header locale="en" pathWithoutLocale="/" centered />
-  </div>
+<Layout title="Epik Filmproduktion" centeredHeader locale="en" pathWithoutLocale="/">
+  <NewsList locale="en" />
 </Layout>

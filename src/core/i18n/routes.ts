@@ -8,7 +8,7 @@ import type { Locale } from "../i18n";
 export const routes: Record<Locale, Record<string, string>> = {
   de: {
     films: "filme",
-    news: "news",
+    workshops: "workshops",
     team: "team",
     "production-service": "production-service",
     uber_uns: "ueber-uns",
@@ -18,7 +18,7 @@ export const routes: Record<Locale, Record<string, string>> = {
   },
   en: {
     films: "films",
-    news: "news",
+    workshops: "workshops",
     team: "team",
     "production-service": "production-service",
     uber_uns: "about-us",

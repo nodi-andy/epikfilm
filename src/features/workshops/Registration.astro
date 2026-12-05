@@ -1,0 +1,77 @@
+---
+/**
+ * Registration for one workshop date: the date, the fee and the form.
+ * The fee and the free seats come from the booking backend.
+ */
+import type { Locale } from "@core/i18n";
+import { pathForLocale } from "@core/nav";
+import { findBookingEvent, loadBookingState } from "./booking";
+import RegistrationForm from "./RegistrationForm";
+import { formatPrice, formatWorkshopDay, formatWorkshopTime, workshopTexts } from "./workshop";
+
+interface Props {
+  locale: Locale;
+  /** Workshop day as YYYY-MM-DD. */
+  date: string;
+}
+
+const { locale, date } = Astro.props;
+const texts = workshopTexts[locale];
+
+const booking = await loadBookingState();
+const event = booking ? findBookingEvent(booking, date) : undefined;
+const problem = !booking
+  ? texts.unavailable
+  : !event
+    ? texts.closed
+    : event.seatsLeft < 1
+      ? texts.dateSoldOut
+      : "";
+---
+
+<article class="container mx-auto max-w-2xl px-4 py-16 text-black">
+  <p class="mb-8">
+    <a
+      href={pathForLocale("/workshops", locale)}
+      class="font-bold text-[#F5B619] no-underline hover:underline"
+    >
+      {texts.backToWorkshops}
+    </a>
+  </p>
+  <h1 class="mb-8 text-3xl font-bold">{texts.registrationTitle}</h1>
+
+  <div class="mb-10 border-l-4 border-[#F5B619] bg-black/[0.03] px-5 py-4">
+    <p class="font-bold">{texts.host} {texts.title}</p>
+    <p>{formatWorkshopDay(date, locale)} · {formatWorkshopTime(locale)}</p>
+    <p class="text-black/70">
+      {texts.online}{event && ` · ${texts.fee}: ${formatPrice(event.priceCents, locale)}`}
+    </p>
+  </div>
+
+  {
+    booking && event && !problem ? (
+      <RegistrationForm
+        client:load
+        locale={locale}
+        eventId={event.id}
+        priceCents={event.priceCents}
+        maxSeats={Math.min(event.seatsLeft, booking.config.maxSeatsPerBooking)}
+        holdMinutes={booking.config.holdMinutes}
+        demoPayments={booking.config.demoPayments}
+        paypalClientId={booking.config.paypalClientId}
+        privacyHref={pathForLocale("/datenschutzerklaerung", locale)}
+        closedText={texts.closed}
+        texts={texts.form}
+      />
+    ) : (
+      <p class="rounded border border-black/15 px-5 py-4">
+        {problem}
+        {!booking && (
+          <a href="mailto:office@epikfilm.com" class="font-bold text-black underline hover:no-underline">
+            office@epikfilm.com
+          </a>
+        )}
+      </p>
+    )
+  }
+</article>

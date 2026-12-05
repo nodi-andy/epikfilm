@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import { type Locale, t } from "@core/i18n";
 import { toCanonicalPath } from "@core/i18n/routes";
-import { basePathForLocale, mainNavKeys, pathForLocale } from "@core/nav";
+import { basePathForLocale, isNavItemActive, mainNavKeys, pathForLocale } from "@core/nav";
 import { logo } from "./images";
 import MobileNav from "./MobileNav";
 
@@ -20,13 +20,10 @@ const path = pathWithoutLocale ?? "/";
 const canonicalPath = toCanonicalPath(path, locale);
 const hrefDe = pathForLocale(canonicalPath, "de");
 const hrefEn = pathForLocale(canonicalPath, "en");
-const isActiveNavItem = (itemPath: string) =>
-  canonicalPath === itemPath || canonicalPath.startsWith(`${itemPath}/`);
-
 const navLinks = mainNavKeys.map((item) => ({
   label: t(item.key, locale),
   href: pathForLocale(item.path, locale),
-  isActive: isActiveNavItem(item.path),
+  isActive: isNavItemActive(item, canonicalPath),
 }));
 ---
 
@@ -76,13 +73,13 @@ const navLinks = mainNavKeys.map((item) => ({
       aria-label={locale === "de" ? "Hauptmenü" : "Main menu"}
     >
       {
-        mainNavKeys.map((item) => (
+        navLinks.map((item) => (
           <a
-            href={pathForLocale(item.path, locale)}
-            class={`rounded px-3 py-2 text-sm font-bold no-underline transition-colors md:px-4 md:text-base ${isActiveNavItem(item.path) ? "text-[#F5B619]" : "text-black/70 hover:text-black"}`}
-            aria-current={isActiveNavItem(item.path) ? "page" : undefined}
+            href={item.href}
+            class={`rounded px-3 py-2 text-sm font-bold no-underline transition-colors md:px-4 md:text-base ${item.isActive ? "text-[#F5B619]" : "text-black/70 hover:text-black"}`}
+            aria-current={item.isActive ? "page" : undefined}
           >
-            {t(item.key, locale)}
+            {item.label}
           </a>
         ))
       }

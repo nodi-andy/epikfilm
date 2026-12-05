@@ -1,0 +1,74 @@
+---
+/**
+ * Team members with photo, role and e-mail, each linking to the member's page.
+ * Shown as the "Team" section of the "Über uns" page.
+ */
+import { Image } from "astro:assets";
+import { getLocalizedCollection, slugFromEntryId } from "@core/content";
+import type { Locale } from "@core/i18n";
+import { pathForLocale } from "@core/nav";
+import { getTeamImage } from "./members";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const entries = await getLocalizedCollection("team", locale);
+const ordered = entries.sort((a, b) => a.data.order - b.data.order);
+---
+
+<ul class="space-y-12">
+  {
+    ordered.map((entry, index) => {
+      const slug = slugFromEntryId(entry.id);
+      const href = pathForLocale(`/team/${slug}`, locale);
+      const image = getTeamImage(slug);
+      const even = index % 2 === 1;
+      return (
+        <li
+          class={`flex flex-col gap-4 border-b border-black/10 pb-12 last:border-0 md:flex-row md:items-center md:gap-8 ${even ? "md:flex-row-reverse" : ""}`}
+        >
+          <div class="min-w-0 flex-[0_0_36%] md:max-w-[280px]">
+            {image && (
+              <a href={href} class="block">
+                <div class="aspect-square overflow-hidden rounded-full bg-black/5">
+                  <Image
+                    src={image}
+                    alt={entry.data.name}
+                    width={entry.data.imageWidth}
+                    height={entry.data.imageHeight}
+                    class="h-full w-full object-cover"
+                  />
+                </div>
+              </a>
+            )}
+          </div>
+          <div class="min-w-0 flex-1">
+            <h3 class="mb-1 text-xl font-bold text-black md:text-2xl">
+              <a href={href} class="text-black no-underline hover:text-[#F5B619]">
+                {entry.data.name}
+              </a>
+            </h3>
+            <p class="dense-p text-sm text-black/80">
+              <a href={href} class="text-black/80 no-underline hover:text-[#F5B619]">
+                {entry.data.role.split("\n").map((line, i) => (
+                  <>
+                    {i > 0 && <br />}
+                    {line}
+                  </>
+                ))}
+                {entry.data.email && (
+                  <>
+                    <br />
+                    {entry.data.email}
+                  </>
+                )}
+              </a>
+            </p>
+          </div>
+        </li>
+      );
+    })
+  }
+</ul>

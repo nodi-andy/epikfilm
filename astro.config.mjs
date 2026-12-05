@@ -29,6 +29,14 @@ export default defineConfig({
   // Standalone Node server (dist/server/entry.mjs). Listens on HOST / PORT,
   // which is what Cloud Run expects.
   adapter: node({ mode: "standalone" }),
+  // Addresses of earlier versions of the site: News is the start page now and
+  // the team is a section of "Über uns".
+  redirects: {
+    "/news": "/",
+    "/en/news": "/en",
+    "/team": "/ueber-uns#team",
+    "/en/team": "/en/about-us#team",
+  },
   security: {
     // Hosts that may set the request origin (Astro.url, robots.txt, hreflang).
     // Cloud Run terminates TLS and forwards Host + X-Forwarded-Proto; without

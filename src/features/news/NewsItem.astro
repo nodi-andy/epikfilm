@@ -1,16 +1,22 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { slugFromEntryId } from "@core/content";
+import type { Locale } from "@core/i18n";
+import { pathForLocale } from "@core/nav";
 import AstralImage from "../../components/AstralImage.astro";
 import { getNewsImages } from "./images";
 
 interface Props {
   entry: CollectionEntry<"news">;
+  locale: Locale;
 }
 
-const { entry } = Astro.props;
-const { title, body, photoAlt, photoCredit, coverAlt } = entry.data;
-const { photo, cover } = getNewsImages(slugFromEntryId(entry.id));
+const { entry, locale } = Astro.props;
+const { title, body, photoAlt, photoCredit, coverAlt, bannerAlt, link, linkLabel } = entry.data;
+const { photo, cover, banner } = getNewsImages(slugFromEntryId(entry.id));
+const href = link ? pathForLocale(link, locale) : undefined;
+// The banner links like the title does; the title is the one in the tab order.
+const BannerFrame = href ? "a" : "div";
 ---
 
 <div class="min-w-0 flex-1 text-black">
@@ -28,7 +34,19 @@ const { photo, cover } = getNewsImages(slugFromEntryId(entry.id));
       </figure>
     )
   }
-  {title && <h2 class="mb-3 text-2xl leading-tight font-bold">{title}</h2>}
+  {
+    title && (
+      <h2 class="mb-3 text-2xl leading-tight font-bold">
+        {href ? (
+          <a href={href} class="text-black no-underline hover:text-[#F5B619]">
+            {title}
+          </a>
+        ) : (
+          title
+        )}
+      </h2>
+    )
+  }
   <div set:html={body} />
   {
     cover && (
@@ -39,6 +57,28 @@ const { photo, cover } = getNewsImages(slugFromEntryId(entry.id));
         sizes="184px"
         class="mt-8 h-auto w-46"
       />
+    )
+  }
+  {
+    banner && (
+      <BannerFrame href={href} tabindex={href ? "-1" : undefined} class="mt-6 block">
+        <AstralImage
+          src={banner}
+          alt={bannerAlt ?? ""}
+          widths={[360, 544, 1088, banner.width]}
+          sizes="(min-width: 768px) 544px, 100vw"
+          class="h-auto w-full"
+        />
+      </BannerFrame>
+    )
+  }
+  {
+    href && linkLabel && (
+      <p class="mt-4">
+        <a href={href} class="font-bold text-[#F5B619] no-underline hover:underline">
+          {linkLabel} →
+        </a>
+      </p>
     )
   }
 </div>

@@ -33,6 +33,9 @@ ENV NODE_ENV=production
 # this is the fallback for a plain `docker run`.
 ENV HOST=0.0.0.0
 ENV PORT=8080
+# Booking backend for the workshop registrations (the EPIK CASTING service).
+# Override it on the Cloud Run service when that service moves to its own domain.
+ENV BOOKING_API_URL=https://marangoz-git-xdj7w2i4nq-ew.a.run.app
 
 COPY package.json ./
 COPY --from=deps /usr/src/app/node_modules ./node_modules

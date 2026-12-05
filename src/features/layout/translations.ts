@@ -4,11 +4,11 @@
 
 export const layoutTranslationsDe = {
   nav: {
-    projekte: "Projekte",
-    productionService: "Service Produktion",
     news: "News",
+    projekte: "Projekte",
+    workshops: "Workshops",
+    productionService: "Service Produktion",
     uberUns: "Über uns",
-    team: "Team",
     kontakt: "Kontakt",
   },
   legal: {
@@ -39,11 +39,11 @@ export const layoutTranslationsDe = {
 
 export const layoutTranslationsEn = {
   nav: {
-    projekte: "Projects",
-    productionService: "Production Service",
     news: "News",
+    projekte: "Projects",
+    workshops: "Workshops",
+    productionService: "Production Service",
     uberUns: "About us",
-    team: "Team",
     kontakt: "Contact",
   },
   legal: {

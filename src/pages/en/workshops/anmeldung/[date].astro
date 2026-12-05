@@ -1,0 +1,23 @@
+---
+// Registration for one workshop date, e.g. /workshops/anmeldung/2027-01-07.
+export const prerender = false;
+
+import { pathForLocale } from "@core/nav";
+import Layout from "../../../../features/layout/Layout.astro";
+import Registration from "../../../../features/workshops/Registration.astro";
+import { isWorkshopDate, workshopTexts } from "../../../../features/workshops/workshop";
+
+const { date } = Astro.params;
+if (!isWorkshopDate(date)) return Astro.redirect(pathForLocale("/workshops", "en"));
+
+// Free seats and the fee come from the booking backend: never serve a stored copy.
+Astro.response.headers.set("Cache-Control", "no-store");
+---
+
+<Layout
+  title={`${workshopTexts.en.registrationTitle} – Epik Filmproduktion`}
+  locale="en"
+  pathWithoutLocale={`/workshops/anmeldung/${date}`}
+>
+  <Registration locale="en" date={date} />
+</Layout>
